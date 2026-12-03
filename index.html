@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Coyote Jump</title>
+<meta name="description" content="A pixel platformer with coyote time, jump buffering and variable jump height.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23d98a43'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%232a1810'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <canvas id="game" width="320" height="192" aria-label="Coyote Jump game"></canvas>
+  <div id="bar">
+    <button data-act="mute" type="button">SOUND: ON</button>
+    <button data-act="overlay" type="button">COYOTE METER</button>
+    <a href="https://github.com/yishengjiang99/coyote-jump" target="_blank" rel="noopener">SOURCE</a>
+  </div>
+</main>
+<div id="touch">
+  <div class="pad">
+    <button data-act="left" type="button" aria-label="Left">&#9664;</button>
+    <button data-act="right" type="button" aria-label="Right">&#9654;</button>
+  </div>
+  <button class="jump" data-act="jump" type="button" aria-label="Jump">JUMP</button>
+</div>
+<script src="src/core.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/gfx.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #0d0b1a; color: #cfe0f0; font-family: ui-monospace, Menlo, Consolas, monospace; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+main { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+canvas { image-rendering: pixelated; image-rendering: crisp-edges; background: #000; box-shadow: 0 0 0 3px #2a2350, 0 8px 40px rgba(0,0,0,.6); }
+#bar { display: flex; gap: 10px; align-items: center; font-size: 11px; }
+#bar button, #bar a { background: #1b1740; color: #cfe0f0; border: 1px solid #3b3480; padding: 4px 10px; font: inherit; cursor: pointer; text-decoration: none; letter-spacing: .05em; }
+#bar button:hover, #bar a:hover { background: #2a2360; }
+#touch { display: none; position: fixed; left: 0; right: 0; bottom: 0; padding: 8px 14px; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+body.touch #touch { display: flex; }
+body.touch #touch button { pointer-events: auto; }
+body.touch #bar { display: none; }
+body.touch.portrait #bar { display: flex; }
+body.touch.portrait main { padding-bottom: 140px; }
+.pad { display: flex; gap: 14px; }
+#touch button { width: 72px; height: 72px; opacity: .8; border-radius: 50%; border: 3px solid #5b52b8; background: rgba(40,34,100,.65); color: #fff; font: bold 24px ui-monospace, monospace; touch-action: none; }
+#touch button.on { background: rgba(90,80,220,.9); }
+#touch .jump { width: 88px; height: 88px; font-size: 18px; border-color: #e0a020; background: rgba(120,70,10,.65); }
+#touch .jump.on { background: rgba(230,150,30,.9); }

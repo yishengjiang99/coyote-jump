@@ -1,0 +1,10 @@
+{
+  "name": "coyote-jump",
+  "version": "1.0.0",
+  "description": "Pixel platformer with coyote time, jump buffering and variable jump height.",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/core.test.js test/solvable.test.js"
+  },
+  "license": "MIT"
+}
