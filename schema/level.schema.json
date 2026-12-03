@@ -1,0 +1,510 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Coyote Jump level",
+  "description": "A level is 12 tiles tall (rows 0-11, 16 px per tile) and `width` tiles wide. Ground rows are filled down to row 11. All `to` values are exclusive.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "name",
+    "width",
+    "spawn",
+    "segments",
+    "goal"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "enum": [
+        1
+      ],
+      "description": "Schema version. Always 1."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^[A-Za-z0-9 !?.'-]+$",
+      "description": "Level name shown in the HUD (letters, digits, space, . ! ? ' -). Shown in capitals."
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 24,
+      "maximum": 400,
+      "description": "Level width in tiles."
+    },
+    "theme": {
+      "description": "A preset name, or a palette object. Object fields override the `base` preset (default meadow).",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "meadow",
+            "sky",
+            "hollow",
+            "canyon"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "base": {
+              "type": "string",
+              "enum": [
+                "meadow",
+                "sky",
+                "hollow",
+                "canyon"
+              ]
+            },
+            "sky": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 6,
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Hex color like #6ec6f2."
+              },
+              "description": "Sky bands, top to bottom."
+            },
+            "sun": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Hex color like #6ec6f2."
+            },
+            "far": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Hex color like #6ec6f2."
+            },
+            "mid": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Hex color like #6ec6f2."
+            },
+            "grass": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Hex color like #6ec6f2."
+            },
+            "grassHi": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Hex color like #6ec6f2."
+            },
+            "dirt": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Hex color like #6ec6f2."
+            },
+            "dirtDk": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Hex color like #6ec6f2."
+            },
+            "stone": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Hex color like #6ec6f2."
+            },
+            "clouds": {
+              "type": "boolean"
+            },
+            "stars": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    },
+    "spawn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "col",
+        "row"
+      ],
+      "description": "Where the player starts. `row` is the tile row the player stands IN, so solid ground must be at row + 1.",
+      "properties": {
+        "col": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 399,
+          "description": "Tile column (0 = left edge)."
+        },
+        "row": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 11,
+          "description": "Tile row (0 = top, 11 = bottom of the 12-row level)."
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "maxItems": 400,
+      "description": "Terrain, applied in order (later segments overwrite earlier ones).",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "from",
+              "to",
+              "top"
+            ],
+            "description": "Solid ground from `top` row down to the bottom of the level, across columns [from, to).",
+            "properties": {
+              "type": {
+                "const": "ground"
+              },
+              "from": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 399,
+                "description": "Tile column (0 = left edge)."
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 399,
+                "description": "End column, exclusive."
+              },
+              "top": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 11,
+                "description": "Top row of the ground. 9 is the usual floor; 2-10 is a good range."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "from",
+              "to",
+              "top",
+              "bottom"
+            ],
+            "description": "A solid rectangle (rows top..bottom inclusive) that does not extend to the floor, for walls and ceilings.",
+            "properties": {
+              "type": {
+                "const": "block"
+              },
+              "from": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 399,
+                "description": "Tile column (0 = left edge)."
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 399,
+                "description": "Tile column (0 = left edge)."
+              },
+              "top": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11,
+                "description": "Tile row (0 = top, 11 = bottom of the 12-row level)."
+              },
+              "bottom": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11,
+                "description": "Tile row (0 = top, 11 = bottom of the 12-row level)."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "from",
+              "to",
+              "row"
+            ],
+            "description": "One-way platform: solid only from above, you can jump up through it.",
+            "properties": {
+              "type": {
+                "const": "platform"
+              },
+              "from": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 399,
+                "description": "Tile column (0 = left edge)."
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 399,
+                "description": "Tile column (0 = left edge)."
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11,
+                "description": "Tile row (0 = top, 11 = bottom of the 12-row level)."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "from",
+              "to",
+              "row"
+            ],
+            "description": "Spikes in one row. Touching them costs a life and sends you to the last checkpoint. Put them on top of ground (row = ground top - 1).",
+            "properties": {
+              "type": {
+                "const": "spikes"
+              },
+              "from": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 399,
+                "description": "Tile column (0 = left edge)."
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 399,
+                "description": "Tile column (0 = left edge)."
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11,
+                "description": "Tile row (0 = top, 11 = bottom of the 12-row level)."
+              }
+            }
+          }
+        ]
+      }
+    },
+    "coins": {
+      "type": "array",
+      "maxItems": 600,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "col",
+              "row"
+            ],
+            "properties": {
+              "type": {
+                "const": "coin"
+              },
+              "col": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 399,
+                "description": "Tile column (0 = left edge)."
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11,
+                "description": "Tile row (0 = top, 11 = bottom of the 12-row level)."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "col",
+              "row",
+              "count"
+            ],
+            "description": "A horizontal line of coins.",
+            "properties": {
+              "type": {
+                "const": "line"
+              },
+              "col": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 399,
+                "description": "Tile column (0 = left edge)."
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11,
+                "description": "Tile row (0 = top, 11 = bottom of the 12-row level)."
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 30
+              },
+              "dx": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4,
+                "description": "Columns between coins (default 1)."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "from",
+              "to",
+              "row",
+              "height"
+            ],
+            "description": "A jump-shaped arc of coins over columns [from, to] inclusive, peaking `height` rows above `row`.",
+            "properties": {
+              "type": {
+                "const": "arc"
+              },
+              "from": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 399,
+                "description": "Tile column (0 = left edge)."
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 399,
+                "description": "Tile column (0 = left edge)."
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11,
+                "description": "Row at both ends of the arc."
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              }
+            }
+          }
+        ]
+      }
+    },
+    "checkpoints": {
+      "type": "array",
+      "maxItems": 20,
+      "description": "Flags that set the respawn point. `row` is the row the flag stands in (ground at row + 1).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "col",
+          "row"
+        ],
+        "properties": {
+          "col": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 399,
+            "description": "Tile column (0 = left edge)."
+          },
+          "row": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11,
+            "description": "Tile row (0 = top, 11 = bottom of the 12-row level)."
+          }
+        }
+      }
+    },
+    "goal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "col",
+        "row"
+      ],
+      "description": "The goal flag. `row` is the row it stands in (ground at row + 1).",
+      "properties": {
+        "col": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 399,
+          "description": "Tile column (0 = left edge)."
+        },
+        "row": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 11,
+          "description": "Tile row (0 = top, 11 = bottom of the 12-row level)."
+        }
+      }
+    },
+    "enemies": {
+      "type": "array",
+      "maxItems": 100,
+      "description": "walker/hopper stand with their feet at the bottom of `row` and need ground under them. bat is centred on the tile and needs no ground.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "col",
+          "row"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "walker",
+              "hopper",
+              "bat"
+            ],
+            "description": "walker patrols and turns at ledges and walls; hopper leaps toward the player; bat flies a sine path."
+          },
+          "col": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 399,
+            "description": "Tile column (0 = left edge)."
+          },
+          "row": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11,
+            "description": "Tile row (0 = top, 11 = bottom of the 12-row level)."
+          },
+          "range": {
+            "type": "integer",
+            "minimum": 8,
+            "maximum": 120,
+            "description": "bat only: horizontal sweep in pixels (default 40)."
+          },
+          "amp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 40,
+            "description": "bat only: vertical bob in pixels (default 12)."
+          }
+        }
+      }
+    }
+  }
+}

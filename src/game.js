@@ -32,7 +32,9 @@
   let overlayOn = true, paused = false;
 
   function pressJump() { latch.jumpPressed = true; latch.jumpHeld = true; }
+  const dialogOpen = () => !!document.querySelector('dialog[open]');
   window.addEventListener('keydown', (e) => {
+    if (dialogOpen()) return;
     if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
     Sound.init();
     if (e.repeat) return;
@@ -75,7 +77,7 @@
 
   // ---------- state ----------
   const G = {
-    mode: 'title', levelIndex: 0, level: null, world: null, bg: null, tiles: null,
+    src: Levels, mode: 'title', levelIndex: 0, level: null, world: null, bg: null, tiles: null,
     player: null, enemies: [], coins: [], checks: [], goal: null, particles: [],
     lives: 5, totalCoins: 0, levelCoins: 0, deaths: 0, bonusAt: 25,
     cp: null, t: 0, tick: 0, timer: 0, modeT: 0, banner: 0, flash: 0, shake: 0, hit: 0,
@@ -91,7 +93,7 @@
 
   function loadLevel(i, mode) {
     G.levelIndex = i;
-    G.level = Levels.create(i);
+    G.level = G.src.create(i);
     G.world = Core.makeWorld(G.level.w, G.level.h, G.level.tiles);
     G.bg = Gfx.makeBackground(G.level.theme);
     G.tiles = Gfx.tileLayer(G.level);
@@ -241,7 +243,7 @@
     if (G.hit > 0) G.hit--;
     if (G.shake > 0) G.shake -= 0.5;
     const start = latch.start; latch.start = false;
-    if (paused) return;
+    if (paused || dialogOpen()) return;
 
     if (G.mode === 'title') {
       G.cam.px = G.cam.x; G.cam.x = (G.cam.x + 0.4) % (G.level.w * T - VW);
@@ -260,7 +262,7 @@
       readInput(); G.modeT++; snapPrev(); updateCamera();
       if (G.modeT > 50 && start) {
         sfx.start();
-        if (G.levelIndex + 1 < Levels.count) { snapshot(); loadLevel(G.levelIndex + 1); snapshot(); }
+        if (G.levelIndex + 1 < G.src.count) { snapshot(); loadLevel(G.levelIndex + 1); snapshot(); }
         else { G.mode = 'win'; G.modeT = 0; sfx.win(); }
       }
     } else if (G.mode === 'over') {
@@ -388,7 +390,7 @@
       textC(ctx, 'COYOTE', VW / 2, 26 + bob, '#ffd23a', 6, '#7a3a10');
       textC(ctx, 'JUMP', VW / 2, 60 + bob, '#ffffff', 6, '#7a3a10');
       ctx.save(); ctx.translate(266, 70 + bob); ctx.scale(3, 3); ctx.drawImage(Gfx.sprites.coyote.l.idle[0], -8, -16); ctx.restore();
-      textC(ctx, 'A PLATFORMER THAT FORGIVES LATE JUMPS', VW / 2, 98, '#ffe9c0', 1, '#000');
+      textC(ctx, G.src.custom ? 'CUSTOM LEVEL: ' + G.src.name : 'A PLATFORMER THAT FORGIVES LATE JUMPS', VW / 2, 98, G.src.custom ? '#4ade80' : '#ffe9c0', 1, '#000');
       panel(60, 110, 200, 44);
       textC(ctx, 'ARROWS/WASD: MOVE   SPACE: JUMP', VW / 2, 116, '#ffffff', 1);
       textC(ctx, 'HOLD JUMP = HIGH   TAP = HOP', VW / 2, 124, '#cfe0f0', 1);
@@ -402,7 +404,7 @@
       const al = Math.min(1, G.banner / 30);
       ctx.globalAlpha = al; panel(60, 30, 200, 30);
       textC(ctx, 'LEVEL ' + (G.levelIndex + 1) + ': ' + G.level.name, VW / 2, 36, '#ffd23a', 2);
-      textC(ctx, TIPS[G.levelIndex], VW / 2, 52, '#ffffff', 1);
+      textC(ctx, G.src.custom ? 'CUSTOM LEVEL' : TIPS[G.levelIndex], VW / 2, 52, '#ffffff', 1);
       ctx.globalAlpha = 1;
     }
     if (m === 'clear') {
@@ -422,7 +424,7 @@
       ctx.fillStyle = 'rgba(10,8,24,0.55)'; ctx.fillRect(0, 0, VW, VH);
       panel(46, 34, 228, 112);
       textC(ctx, 'YOU WIN!', VW / 2, 42, '#ffd23a', 5, '#7a3a10');
-      textC(ctx, 'ALL ' + Levels.count + ' LEVELS CLEARED', VW / 2, 76, '#ffffff', 1);
+      textC(ctx, (G.src.custom ? 'CUSTOM LEVEL CLEARED' : 'ALL ' + G.src.count + ' LEVELS CLEARED'), VW / 2, 76, '#ffffff', 1);
       textC(ctx, 'COINS ' + G.totalCoins + '   LIVES LOST ' + G.deaths, VW / 2, 88, '#ffe27a', 1);
       textC(ctx, 'COYOTE JUMPS ' + G.stats.coyoteJumps + '   BUFFERED ' + G.stats.bufferedJumps, VW / 2, 98, '#bfeaff', 1);
       textC(ctx, 'THANKS FOR PLAYING', VW / 2, 112, '#cfe0f0', 1);
@@ -446,5 +448,16 @@
   }
   requestAnimationFrame(frame);
 
+  function setSource(src, autoplay) {
+    G.src = src; G.stats = { coyoteJumps: 0, bufferedJumps: 0 };
+    loadLevel(0, 'title'); G.player.reset(-100, -100);
+    if (autoplay) { sfx.start(); startRun(); }
+  }
+  window.Game = {
+    useBuiltIn(autoplay) { setSource(Levels, autoplay); },
+    useCustom(spec, autoplay) { setSource({ count: 1, custom: true, name: String(spec.name).toUpperCase(), create: () => Levels.compile(spec) }, autoplay); },
+    get mode() { return G.mode; },
+    get custom() { return !!G.src.custom; },
+  };
   window.__game = { G, step, loadLevel, Core, readInput, get paused() { return paused; } };
 })();

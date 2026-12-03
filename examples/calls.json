@@ -1,0 +1,116 @@
+[
+ {
+  "name": "new_level",
+  "arguments": {
+   "name": "Moonlit Ledges",
+   "theme": "hollow",
+   "palette": {
+    "grass": "#7fd6c2",
+    "sun": "#fff3c4"
+   }
+  }
+ },
+ {
+  "name": "start_area",
+  "arguments": {
+   "length": 9
+  }
+ },
+ {
+  "name": "ground",
+  "arguments": {
+   "length": 6,
+   "coins": 4
+  }
+ },
+ {
+  "name": "gap",
+  "arguments": {
+   "width": 3
+  }
+ },
+ {
+  "name": "enemy_gauntlet",
+  "arguments": {
+   "length": 14,
+   "kinds": [
+    "walker",
+    "hopper"
+   ]
+  }
+ },
+ {
+  "name": "coyote_challenge",
+  "arguments": {
+   "gap_width": 5,
+   "rise": 1
+  }
+ },
+ {
+  "name": "stairs",
+  "arguments": {
+   "steps": 3,
+   "direction": "up"
+  }
+ },
+ {
+  "name": "floating_platforms",
+  "arguments": {
+   "count": 3,
+   "row_delta": 0,
+   "gap": 2,
+   "next_top": 6
+  }
+ },
+ {
+  "name": "ground",
+  "arguments": {
+   "length": 6
+  }
+ },
+ {
+  "name": "spike_hop",
+  "arguments": {
+   "length": 12,
+   "spike_width": 2
+  }
+ },
+ {
+  "name": "enemy_gauntlet",
+  "arguments": {
+   "length": 16,
+   "kinds": [
+    "bat",
+    "walker",
+    "bat"
+   ]
+  }
+ },
+ {
+  "name": "checkpoint",
+  "arguments": {}
+ },
+ {
+  "name": "stairs",
+  "arguments": {
+   "steps": 3,
+   "direction": "down"
+  }
+ },
+ {
+  "name": "gap",
+  "arguments": {
+   "width": 4
+  }
+ },
+ {
+  "name": "end_area",
+  "arguments": {
+   "length": 8
+  }
+ },
+ {
+  "name": "validate_level",
+  "arguments": {}
+ }
+]

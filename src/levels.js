@@ -6,10 +6,18 @@
   'use strict';
   const T = Core.T, H = 12;
 
-  function build(def) {
-    const W = def.w, tiles = new Uint8Array(W * H);
+  const THEMES = {
+    meadow: { sky: ['#6ec6f2', '#8fd3f5', '#b0e0f8', '#d3effb'], sun: '#fff4b0', far: '#8fb8da', mid: '#6cb36f', grass: '#58b94f', grassHi: '#8ae06a', dirt: '#8a5a3b', dirtDk: '#6b4129', stone: '#a07a55', clouds: true },
+    sky: { sky: ['#3d2f86', '#7a3f98', '#d4608b', '#f7a77c'], sun: '#ffd89a', far: '#5b3c8e', mid: '#3e2a70', grass: '#6fbf6a', grassHi: '#a2e08a', dirt: '#6a4a68', dirtDk: '#4f3550', stone: '#9a7a98', clouds: true },
+    hollow: { sky: ['#0f1c3a', '#173052', '#1f4666', '#2a5f78'], sun: '#cfe9ff', far: '#1b3d5a', mid: '#122c45', grass: '#4fa8a0', grassHi: '#86d9c8', dirt: '#3f4a5e', dirtDk: '#2c3547', stone: '#6a7890', clouds: false, stars: true },
+    canyon: { sky: ['#ff9e5e', '#ff8c5a', '#e8665f', '#b94a6a'], sun: '#ffe9a8', far: '#b4475c', mid: '#8a3550', grass: '#e0a64e', grassHi: '#ffd37a', dirt: '#a8503c', dirtDk: '#7d3a30', stone: '#c47a5a', clouds: true },
+  };
+
+
+  function helpers(name, theme, W) {
+    const tiles = new Uint8Array(W * H);
     const L = {
-      name: def.name, theme: def.theme, w: W, h: H, tiles,
+      name, theme, w: W, h: H, tiles,
       coins: [], enemies: [], checks: [], goal: null, spawn: { x: 2 * T + 3, y: 8 * T + 2 }, gaps: [],
     };
     const set = (c, r, v) => { if (c >= 0 && c < W && r >= 0 && r < H) tiles[r * W + c] = v; };
@@ -31,14 +39,52 @@
       goal(c, r) { L.goal = { x: c * T + 8, y: (r + 1) * T }; },
       spawn(c, r) { L.spawn = { x: c * T + 3, y: (r + 1) * T - Core.P.H }; },
     };
+    return { L, b };
+  }
+
+  function build(def) {
+    const { L, b } = helpers(def.name, def.theme, def.w);
     def.make(b);
+    return L;
+  }
+
+  // Compile a level JSON spec (see schema/level.schema.json) into a playable level object.
+  // The spec must already have passed schema validation.
+  function resolveTheme(t) {
+    if (t == null) return THEMES.meadow;
+    if (typeof t === 'string') return THEMES[t];
+    return Object.assign({}, THEMES[t.base || 'meadow'], t, { base: undefined });
+  }
+  function compile(spec) {
+    const { L, b } = helpers(spec.name, resolveTheme(spec.theme), spec.width);
+    for (const sg of spec.segments || []) {
+      if (sg.type === 'ground') b.ground(sg.from, sg.to, sg.top);
+      else if (sg.type === 'block') b.block(sg.from, sg.to, sg.top, sg.bottom);
+      else if (sg.type === 'platform') b.plat(sg.from, sg.to, sg.row);
+      else if (sg.type === 'spikes') b.spikes(sg.from, sg.to, sg.row);
+    }
+    const sp = spec.spawn || { col: 2, row: 8 };
+    b.spawn(sp.col, sp.row);
+    for (const c of spec.coins || []) {
+      if (c.type === 'coin') b.coin(c.col, c.row);
+      else if (c.type === 'line') b.coins(c.col, c.row, c.count, c.dx == null ? 1 : c.dx);
+      else if (c.type === 'arc') b.arc(c.from, c.to, c.row, c.height);
+    }
+    for (const e of spec.enemies || []) {
+      if (e.kind === 'walker') b.walker(e.col, e.row);
+      else if (e.kind === 'hopper') b.hopper(e.col, e.row);
+      else if (e.kind === 'bat') b.flyer(e.col, e.row, e.range == null ? 40 : e.range, e.amp == null ? 12 : e.amp);
+    }
+    for (const k of spec.checkpoints || []) b.check(k.col, k.row);
+    if (spec.goal) b.goal(spec.goal.col, spec.goal.row);
+    L.custom = true;
     return L;
   }
 
   const defs = [
     {
       name: 'MEADOW', w: 96,
-      theme: { sky: ['#6ec6f2', '#8fd3f5', '#b0e0f8', '#d3effb'], sun: '#fff4b0', far: '#8fb8da', mid: '#6cb36f', grass: '#58b94f', grassHi: '#8ae06a', dirt: '#8a5a3b', dirtDk: '#6b4129', stone: '#a07a55', clouds: true },
+      theme: THEMES.meadow,
       make(b) {
         b.ground(0, 16); b.coins(5, 7, 4);
         b.arc(16, 18, 8, 2);
@@ -54,7 +100,7 @@
     },
     {
       name: 'SKY BATS', w: 112,
-      theme: { sky: ['#3d2f86', '#7a3f98', '#d4608b', '#f7a77c'], sun: '#ffd89a', far: '#5b3c8e', mid: '#3e2a70', grass: '#6fbf6a', grassHi: '#a2e08a', dirt: '#6a4a68', dirtDk: '#4f3550', stone: '#9a7a98', clouds: true },
+      theme: THEMES.sky,
       make(b) {
         b.ground(0, 12); b.coins(5, 7, 3);
         b.arc(12, 15, 8, 3);
@@ -75,7 +121,7 @@
     },
     {
       name: 'HOPPER HOLLOW', w: 112,
-      theme: { sky: ['#0f1c3a', '#173052', '#1f4666', '#2a5f78'], sun: '#cfe9ff', far: '#1b3d5a', mid: '#122c45', grass: '#4fa8a0', grassHi: '#86d9c8', dirt: '#3f4a5e', dirtDk: '#2c3547', stone: '#6a7890', clouds: false, stars: true },
+      theme: THEMES.hollow,
       make(b) {
         b.ground(0, 31); b.hopper(11, 8); b.spikes(19, 21, 8); b.coins(18, 5, 4);
         b.hopper(25, 8); b.hopper(28, 8); b.check(23, 8);
@@ -93,7 +139,7 @@
     },
     {
       name: 'COYOTE CANYON', w: 144,
-      theme: { sky: ['#ff9e5e', '#ff8c5a', '#e8665f', '#b94a6a'], sun: '#ffe9a8', far: '#b4475c', mid: '#8a3550', grass: '#e0a64e', grassHi: '#ffd37a', dirt: '#a8503c', dirtDk: '#7d3a30', stone: '#c47a5a', clouds: true },
+      theme: THEMES.canyon,
       make(b) {
         b.ground(0, 10); b.coins(4, 7, 3);
         b.arc(10, 14, 8, 3);
@@ -141,5 +187,5 @@
     return gaps;
   }
 
-  return { count: defs.length, create: (i) => build(defs[i]), findGaps, H };
+  return { count: defs.length, create: (i) => build(defs[i]), compile, findGaps, THEMES, resolveTheme, H };
 });

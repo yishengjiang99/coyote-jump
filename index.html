@@ -10,13 +10,39 @@
 </head>
 <body>
 <main>
-  <canvas id="game" width="320" height="192" aria-label="Coyote Jump game"></canvas>
+  <div id="stage">
+    <canvas id="game" width="320" height="192" aria-label="Coyote Jump game"></canvas>
+    <div id="titleActions" hidden>
+      <button type="button" id="btnGenTitle">&#10024; GENERATE A LEVEL WITH GROK</button>
+      <button type="button" id="btnLoadTitle">LOAD LEVEL JSON</button>
+    </div>
+  </div>
   <div id="bar">
     <button data-act="mute" type="button">SOUND: ON</button>
     <button data-act="overlay" type="button">COYOTE METER</button>
+    <button type="button" id="btnLevels">CUSTOM LEVEL</button>
     <a href="https://github.com/yishengjiang99/coyote-jump" target="_blank" rel="noopener">SOURCE</a>
   </div>
 </main>
+<dialog id="lvlDialog" aria-labelledby="lvlTitle">
+  <form method="dialog" id="lvlClose"><button class="x" aria-label="Close">&times;</button></form>
+  <h2 id="lvlTitle">Custom levels</h2>
+  <section>
+    <h3>Generate with Grok</h3>
+    <p class="muted">Grok designs a level with the level-component tools, and the server checks it is beatable. Takes 10&ndash;40 seconds.</p>
+    <label>Theme or style (optional) <input id="genPrompt" maxlength="200" placeholder="icy night level with lots of bats"></label>
+    <label>Difficulty <select id="genDiff"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></label>
+    <button type="button" id="genGo" class="primary">Generate &amp; play</button>
+  </section>
+  <section>
+    <h3>Load level JSON</h3>
+    <p class="muted">Paste a level (<a href="https://github.com/yishengjiang99/coyote-jump/blob/main/docs/LEVEL_FORMAT.md" target="_blank" rel="noopener">format</a>), or use <code>?level=&lt;base64url&gt;</code> / <code>?level_url=&lt;url&gt;</code>.</p>
+    <textarea id="lvlJson" rows="5" spellcheck="false" placeholder='{"version":1,"name":"MY LEVEL", ...}'></textarea>
+    <button type="button" id="lvlLoad">Validate &amp; play</button>
+  </section>
+  <div id="lvlMsg" role="status" aria-live="polite"></div>
+  <div id="lvlActions"></div>
+</dialog>
 <div id="touch">
   <div class="pad">
     <button data-act="left" type="button" aria-label="Left">&#9664;</button>
@@ -26,8 +52,13 @@
 </div>
 <script src="src/core.js"></script>
 <script src="src/levels.js"></script>
+<script src="src/schema.js"></script>
+<script src="src/solver.js"></script>
+<script src="src/validate.js"></script>
+<script src="src/levelurl.js"></script>
 <script src="src/audio.js"></script>
 <script src="src/gfx.js"></script>
 <script src="src/game.js"></script>
+<script src="src/customlevel.js"></script>
 </body>
 </html>

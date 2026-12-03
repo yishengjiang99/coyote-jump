@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const Core = require('../src/core.js');
 const Levels = require('../src/levels.js');
-const { crossGap, gapWorld } = require('./sim.js');
+const { crossGap, gapWorld } = require('../src/solver.js');
 const { T, P, DT } = Core;
 
 const flat = () => Core.worldFromRows([
