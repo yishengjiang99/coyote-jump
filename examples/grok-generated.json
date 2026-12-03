@@ -1,0 +1,254 @@
+{
+ "version": 1,
+ "name": "Icy Night Bats",
+ "width": 141,
+ "theme": {
+  "base": "hollow",
+  "stars": true
+ },
+ "spawn": {
+  "col": 2,
+  "row": 8
+ },
+ "segments": [
+  {
+   "type": "ground",
+   "from": 0,
+   "to": 10,
+   "top": 9
+  },
+  {
+   "type": "ground",
+   "from": 10,
+   "to": 24,
+   "top": 9
+  },
+  {
+   "type": "ground",
+   "from": 24,
+   "to": 32,
+   "top": 9
+  },
+  {
+   "type": "ground",
+   "from": 32,
+   "to": 44,
+   "top": 9
+  },
+  {
+   "type": "spikes",
+   "from": 37,
+   "to": 39,
+   "row": 8
+  },
+  {
+   "type": "ground",
+   "from": 44,
+   "to": 49,
+   "top": 9
+  },
+  {
+   "type": "ground",
+   "from": 54,
+   "to": 62,
+   "top": 9
+  },
+  {
+   "type": "ground",
+   "from": 62,
+   "to": 76,
+   "top": 9
+  },
+  {
+   "type": "ground",
+   "from": 76,
+   "to": 82,
+   "top": 9
+  },
+  {
+   "type": "ground",
+   "from": 82,
+   "to": 92,
+   "top": 9
+  },
+  {
+   "type": "spikes",
+   "from": 86,
+   "to": 88,
+   "row": 8
+  },
+  {
+   "type": "ground",
+   "from": 92,
+   "to": 98,
+   "top": 9
+  },
+  {
+   "type": "ground",
+   "from": 103,
+   "to": 110,
+   "top": 8
+  },
+  {
+   "type": "ground",
+   "from": 110,
+   "to": 124,
+   "top": 8
+  },
+  {
+   "type": "ground",
+   "from": 124,
+   "to": 133,
+   "top": 8
+  },
+  {
+   "type": "ground",
+   "from": 133,
+   "to": 141,
+   "top": 8
+  }
+ ],
+ "coins": [
+  {
+   "type": "line",
+   "col": 12,
+   "row": 7,
+   "count": 6
+  },
+  {
+   "type": "arc",
+   "from": 36,
+   "to": 39,
+   "row": 8,
+   "height": 3
+  },
+  {
+   "type": "arc",
+   "from": 49,
+   "to": 53,
+   "row": 8,
+   "height": 3
+  },
+  {
+   "type": "line",
+   "col": 64,
+   "row": 7,
+   "count": 8
+  },
+  {
+   "type": "arc",
+   "from": 85,
+   "to": 88,
+   "row": 8,
+   "height": 3
+  },
+  {
+   "type": "arc",
+   "from": 98,
+   "to": 102,
+   "row": 8,
+   "height": 3
+  },
+  {
+   "type": "line",
+   "col": 112,
+   "row": 6,
+   "count": 6
+  }
+ ],
+ "checkpoints": [
+  {
+   "col": 45,
+   "row": 8
+  },
+  {
+   "col": 93,
+   "row": 8
+  }
+ ],
+ "goal": {
+  "col": 138,
+  "row": 7
+ },
+ "enemies": [
+  {
+   "kind": "bat",
+   "col": 13,
+   "row": 5,
+   "range": 36,
+   "amp": 10
+  },
+  {
+   "kind": "bat",
+   "col": 15,
+   "row": 5,
+   "range": 36,
+   "amp": 10
+  },
+  {
+   "kind": "bat",
+   "col": 18,
+   "row": 5,
+   "range": 36,
+   "amp": 10
+  },
+  {
+   "kind": "bat",
+   "col": 20,
+   "row": 5,
+   "range": 36,
+   "amp": 10
+  },
+  {
+   "kind": "walker",
+   "col": 65,
+   "row": 8
+  },
+  {
+   "kind": "hopper",
+   "col": 67,
+   "row": 8
+  },
+  {
+   "kind": "bat",
+   "col": 69,
+   "row": 5,
+   "range": 36,
+   "amp": 10
+  },
+  {
+   "kind": "walker",
+   "col": 70,
+   "row": 8
+  },
+  {
+   "kind": "hopper",
+   "col": 72,
+   "row": 8
+  },
+  {
+   "kind": "bat",
+   "col": 113,
+   "row": 4,
+   "range": 36,
+   "amp": 10
+  },
+  {
+   "kind": "hopper",
+   "col": 115,
+   "row": 7
+  },
+  {
+   "kind": "bat",
+   "col": 118,
+   "row": 4,
+   "range": 36,
+   "amp": 10
+  },
+  {
+   "kind": "hopper",
+   "col": 120,
+   "row": 7
+  }
+ ]
+}
