@@ -2,7 +2,7 @@
 
 A small pixel platformer built around game feel. Plain HTML5 canvas and vanilla JS, no build step.
 
-**Play:** https://yishengjiang99.github.io/coyote-jump/
+**Play:** https://grepawk.com/jumper/
 
 Controls: arrows or WASD to move, Space (or Up/W) to jump, hold for a high jump and tap for a hop.
 `M` mutes, `C` toggles the coyote meter, `P` pauses. Touch buttons appear on phones and tablets.
@@ -71,7 +71,7 @@ Plug it in (no keys are stored in this repo):
 - **MCP (stdio):** `node tools/mcp-server.js`, e.g. `{"command":"node","args":["/path/to/coyote-jump/tools/mcp-server.js"]}`.
 - **CLI:** `node tools/cli.js apply examples/calls.json`, `validate level.json`, `url level.json`, `tools anthropic`.
 - **Play a level:** `?level=<base64url JSON>`, `?level_url=<url to JSON>`, or paste JSON via "Custom level" in the game.
-  Sample: [`?level_url=examples/sample-level.json`](https://yishengjiang99.github.io/coyote-jump/?level_url=examples/sample-level.json).
+  Sample: [`?level_url=examples/sample-level.json`](https://grepawk.com/jumper/?level_url=examples/sample-level.json).
 
 ### Generate with Grok (grepawk.com/jumper)
 
