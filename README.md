@@ -77,8 +77,8 @@ Plug it in (no keys are stored in this repo):
 
 The title screen has a "Generate a level with Grok" button. `server/jumper-api.js` (no dependencies) exposes
 `POST /jumper/api/generate {prompt?, difficulty?}`, runs an agent loop against the xAI API using these tools
-(max 6 model turns, 90 s timeout), validates the result server-side and returns the level JSON. Limits: 5 per
-IP per hour and 300 per day overall (persisted), prompt capped at 200 characters. The key comes only from the
+(max 4 model turns, 90 s timeout), validates the result server-side and returns the level JSON. Limits: 3 per
+IP per hour and 100 per day overall (persisted), 1 at a time, prompt capped at 200 characters. The key comes only from the
 `XAI_API_TOKEN` environment variable (systemd `EnvironmentFile`), never from the repo. Deploy with
 `deploy/install.sh`. The GitHub Pages build calls the same API (CORS allowed).
 

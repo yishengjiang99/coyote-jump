@@ -23,8 +23,8 @@ function config(env) {
     model: env.GROK_MODEL || 'grok-4.20-0309-non-reasoning',
     baseUrl: (env.XAI_BASE_URL || 'https://api.x.ai/v1').replace(/\/$/, ''),
     stateFile: env.STATE_FILE || '/var/lib/coyote-jumper/state.json',
-    ipLimit: n('IP_LIMIT', 5), ipWindowMs: n('IP_WINDOW_S', 3600) * 1000, dailyCap: n('DAILY_CAP', 300),
-    maxTurns: n('MAX_TURNS', 6), timeoutMs: n('TIMEOUT_S', 90) * 1000, maxConcurrent: n('MAX_CONCURRENT', 2),
+    ipLimit: n('IP_LIMIT', 3), ipWindowMs: n('IP_WINDOW_S', 3600) * 1000, dailyCap: n('DAILY_CAP', 100),
+    maxTurns: n('MAX_TURNS', 4), timeoutMs: n('TIMEOUT_S', 90) * 1000, maxConcurrent: n('MAX_CONCURRENT', 1),
     maxPrompt: 200,
     origins: (env.CORS_ORIGINS || 'https://yishengjiang99.github.io,https://grepawk.com').split(',').map((s) => s.trim()).filter(Boolean),
   };
