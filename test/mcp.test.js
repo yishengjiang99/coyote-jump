@@ -113,7 +113,7 @@ test('two MCP sessions: save in A, open/edit/update in B, latest and versions', 
     assert.ok(desc.json.components.some((c) => c.type === 'gap'));
     const ins = await tool(b.client, 'insert_component', { at: 2, type: 'coyote_challenge', params: { gap_width: 5 } });
     assert.ok(ins.json.ok && ins.json.validation && ins.json.validation.valid, JSON.stringify(ins.json.validation));
-    const upd = await tool(b.client, 'update_level', { id, edit_token: token });
+    const upd = await tool(b.client, 'update_level', { id, edit_token: token, prompt: 'second version' });
     assert.ok(upd.json.ok && upd.json.version === 2, JSON.stringify(upd.json));
     const wrong = await tool(b.client, 'update_level', { id, edit_token: 'wrong' });
     assert.ok(wrong.json.ok === false && /fork_level/.test(wrong.json.error));
@@ -121,6 +121,8 @@ test('two MCP sessions: save in A, open/edit/update in B, latest and versions', 
     const latest = await tool(b.client, 'get_level', { id });
     const v1 = await tool(b.client, 'get_level', { id, version: 1 });
     assert.ok(latest.json.level.width > v1.json.level.width);
+    assert.strictEqual(v1.json.prompt, 'iterative design');
+    assert.strictEqual(latest.json.prompt, 'second version');
     const vers = await tool(b.client, 'list_versions', { id });
     assert.deepStrictEqual(vers.json.items.map((i) => i.version), [1, 2]);
   } finally {

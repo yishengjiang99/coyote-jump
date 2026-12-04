@@ -216,15 +216,18 @@ test('PUT /api/levels/:id updates with a valid token and lists versions', async 
     const edited = Object.assign({}, level, { name: 'Edited Run' });
     const denied = await fetch(t.base + '/jumper/api/levels/' + saved.id, { method: 'PUT', headers: { 'content-type': 'application/json', 'x-real-ip': '9.9.9.9' }, body: JSON.stringify({ edit_token: 'nope', level: edited }) });
     assert.strictEqual(denied.status, 403);
-    const ok = await fetch(t.base + '/jumper/api/levels/' + saved.id, { method: 'PUT', headers: { 'content-type': 'application/json', 'x-real-ip': '9.9.9.9' }, body: JSON.stringify({ edit_token: saved.edit_token, level: edited }) });
+    const ok = await fetch(t.base + '/jumper/api/levels/' + saved.id, { method: 'PUT', headers: { 'content-type': 'application/json', 'x-real-ip': '9.9.9.9' }, body: JSON.stringify({ edit_token: saved.edit_token, level: edited, prompt: 'revised' }) });
     const uj = await ok.json();
     assert.strictEqual(ok.status, 200, JSON.stringify(uj));
     assert.strictEqual(uj.version, 2);
     assert.strictEqual(uj.level.name, 'Edited Run');
+    assert.strictEqual(uj.prompt, 'revised');
     const latest = await (await fetch(t.base + '/jumper/api/levels/' + saved.id)).json();
     assert.strictEqual(latest.level.name, 'Edited Run');
+    assert.strictEqual(latest.prompt, 'revised');
     const v1 = await (await fetch(t.base + '/jumper/api/levels/' + saved.id + '?version=1')).json();
     assert.strictEqual(v1.level.name, 'Moonlit Ledges');
+    assert.strictEqual(v1.prompt, 'orig');
     const vers = await (await fetch(t.base + '/jumper/api/levels/' + saved.id + '/versions')).json();
     assert.deepStrictEqual(vers.items.map((i) => i.version), [1, 2]);
   } finally { t.close(); }

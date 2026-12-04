@@ -63,9 +63,15 @@ test('update publishes a new version; wrong token is rejected', () => {
     const r = store.put(s.level(), { prompt: 'first', build_log: s.exportLog() });
     assert.ok(r.ok && r.token);
     s.insertComponent(2, 'coyote_challenge', { gap_width: 4 });
+    s.call('set_meta', { name: 'V2' });
     const u = store.update(r.id, r.token, s.level(), { prompt: 'edited', build_log: s.exportLog() });
     assert.ok(u.ok && u.version === 2);
     assert.ok(store.get(r.id).level.width > store.get(r.id, 1).level.width);
+    assert.strictEqual(store.get(r.id, 1).prompt, 'first');
+    assert.strictEqual(store.get(r.id, 1).name, 'V1');
+    assert.strictEqual(store.get(r.id).prompt, 'edited');
+    assert.strictEqual(store.get(r.id).name, 'V2');
+    assert.strictEqual(store.listVersions(r.id).items[0].prompt, 'first');
     const bad = store.update(r.id, 'not-the-token', s.level(), {});
     assert.strictEqual(bad.code, 'unauthorized');
     assert.match(bad.error, /fork_level/);

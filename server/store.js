@@ -69,6 +69,8 @@ CREATE TABLE IF NOT EXISTS versions (
   version INTEGER NOT NULL,
   created TEXT NOT NULL,
   level_json TEXT NOT NULL,
+  name TEXT,
+  prompt TEXT NOT NULL DEFAULT '',
   UNIQUE(level_id, version)
 );
 CREATE TABLE IF NOT EXISTS edit_tokens (
@@ -112,9 +114,20 @@ class LevelStore {
     for (const sql of [
       'ALTER TABLE levels ADD COLUMN build_log TEXT',
       'ALTER TABLE versions ADD COLUMN build_log TEXT',
+      'ALTER TABLE versions ADD COLUMN name TEXT',
+      'ALTER TABLE versions ADD COLUMN prompt TEXT',
     ]) {
       try { this.db.exec(sql); } catch (e) { /* already exists */ }
     }
+    try {
+      this.db.exec(`UPDATE versions SET name = json_extract(level_json, '$.name') WHERE name IS NULL OR name = ''`);
+      this.db.exec(`
+        UPDATE versions SET prompt = (
+          SELECT l.prompt FROM levels l WHERE l.id = versions.level_id AND l.version = versions.version
+        ) WHERE (prompt IS NULL OR prompt = '') AND EXISTS (
+          SELECT 1 FROM levels l WHERE l.id = versions.level_id AND l.version = versions.version
+        )`);
+    } catch (e) { /* ignore backfill errors */ }
   }
 
   validId(id) { return typeof id === 'string' && ID_RE.test(id); }
@@ -173,7 +186,7 @@ class LevelStore {
     if (version == null || version === '' || Number(version) === rec.version) return rec;
     const v = Number(version);
     if (!Number.isInteger(v) || v < 1) return null;
-    const ver = this.db.prepare('SELECT version, created, level_json, build_log FROM versions WHERE level_id = ? AND version = ?').get(id, v);
+    const ver = this.db.prepare('SELECT version, created, level_json, build_log, name, prompt FROM versions WHERE level_id = ? AND version = ?').get(id, v);
     if (!ver) return null;
     rec.version = ver.version;
     rec.updated = ver.created;
@@ -181,7 +194,8 @@ class LevelStore {
     rec.width = rec.level.width | 0;
     rec.enemies = (rec.level.enemies || []).length;
     rec.coins = (rec.level.coins || []).length;
-    rec.name = rec.level.name;
+    rec.name = (ver.name != null && ver.name !== '') ? ver.name : (rec.level.name || rec.name);
+    rec.prompt = ver.prompt != null ? ver.prompt : '';
     rec.theme = rec.level.theme && (rec.level.theme.base || rec.level.theme);
     if (ver.build_log) { try { rec.build_log = JSON.parse(ver.build_log); } catch (e) { rec.build_log = null; } }
     rec.historical = true;
@@ -235,8 +249,8 @@ class LevelStore {
         themeOf(spec), JSON.stringify(summary), JSON.stringify(spec)
       );
       const logJson = meta.build_log ? JSON.stringify(meta.build_log) : null;
-      this.db.prepare('INSERT INTO versions (level_id, version, created, level_json, build_log) VALUES (?,?,?,?,?)')
-        .run(id, 1, now, JSON.stringify(spec), logJson);
+      this.db.prepare('INSERT INTO versions (level_id, version, created, level_json, build_log, name, prompt) VALUES (?,?,?,?,?,?,?)')
+        .run(id, 1, now, JSON.stringify(spec), logJson, spec.name, prompt);
       this.db.prepare('UPDATE levels SET build_log = ? WHERE id = ?').run(logJson, id);
       this.db.prepare('INSERT INTO edit_tokens (level_id, token_hash, created) VALUES (?,?,?)')
         .run(id, hashToken(token), now);
@@ -288,8 +302,8 @@ class LevelStore {
         spec.width | 0, (spec.enemies || []).length, (spec.coins || []).length, (spec.checkpoints || []).length,
         themeOf(spec), JSON.stringify(summary), JSON.stringify(spec), logJson, id
       );
-      this.db.prepare('INSERT INTO versions (level_id, version, created, level_json, build_log) VALUES (?,?,?,?,?)')
-        .run(id, next, now, JSON.stringify(spec), logJson);
+      this.db.prepare('INSERT INTO versions (level_id, version, created, level_json, build_log, name, prompt) VALUES (?,?,?,?,?,?,?)')
+        .run(id, next, now, JSON.stringify(spec), logJson, spec.name, prompt !== '' ? prompt : rec.prompt);
       this.db.exec('COMMIT');
     } catch (e) {
       try { this.db.exec('ROLLBACK'); } catch (e2) { /* ignore */ }
@@ -301,14 +315,14 @@ class LevelStore {
   listVersions(id) {
     if (!this.validId(id)) return { ok: false, code: 'not_found', error: 'That level was not found.' };
     if (!this.get(id)) return { ok: false, code: 'not_found', error: 'That level was not found.' };
-    const rows = this.db.prepare('SELECT version, created, level_json FROM versions WHERE level_id = ? ORDER BY version ASC').all(id);
+    const rows = this.db.prepare('SELECT version, created, level_json, name, prompt FROM versions WHERE level_id = ? ORDER BY version ASC').all(id);
     const items = rows.map((row) => {
-      let width = 0, enemies = 0, coins = 0, name = '';
+      let width = 0, enemies = 0, coins = 0, name = row.name || '';
       try {
         const lv = JSON.parse(row.level_json);
-        width = lv.width | 0; enemies = (lv.enemies || []).length; coins = (lv.coins || []).length; name = lv.name || '';
+        width = lv.width | 0; enemies = (lv.enemies || []).length; coins = (lv.coins || []).length; if (!name) name = lv.name || '';
       } catch (e) { /* ignore */ }
-      return { version: row.version, created: row.created, name, width, enemies, coins };
+      return { version: row.version, created: row.created, name, prompt: row.prompt || '', width, enemies, coins };
     });
     return { ok: true, id, items };
   }

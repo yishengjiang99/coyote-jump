@@ -86,6 +86,13 @@ test('coyote_challenge makes a 5-tile gap that validates and counts as a coyote 
   assert.strictEqual(rep.stats.coyoteGaps, 1);
 });
 
+test('a 5-tile gap with a 2-row rise is beatable', () => {
+  const s = new Session(); base(s);
+  okAll(run(s, [['coyote_challenge', { gap_width: 5, rise: 2 }], ['end_area', {}]]));
+  const rep = Validate.validateLevel(s.level());
+  assert.ok(rep.ok, JSON.stringify(rep.errors));
+});
+
 test('validator rejects an unbeatable level and says why, with a fix hint', () => {
   const s = new Session(); base(s);
   okAll(run(s, [['ground', { length: 6 }]]));
@@ -97,6 +104,8 @@ test('validator rejects an unbeatable level and says why, with a fix hint', () =
   assert.match(e.message, /not beatable/);
   assert.match(e.message, /pit at columns 14-19 is 6 tiles wide|pit at columns \d+-\d+ is \d+ tiles wide/);
   assert.match(e.hint, /widest jump that works here is 5/);
+  assert.match(e.hint, /Shrink the gap to 5 or less/);
+  assert.doesNotMatch(e.hint, /Shrink the gap to 6 or less/);
   // the model fixes it and retries
   const t = new Session(); base(t);
   okAll(run(t, [['ground', { length: 6 }], ['gap', { width: 5 }], ['ground', { length: 10 }], ['end_area', {}]]));

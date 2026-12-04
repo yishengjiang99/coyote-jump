@@ -91,6 +91,38 @@
         const k = key(p);
         if (!seen.has(k)) { seen.add(k); queue.push(p); }
       }
+      // Run off the next ledge and jump in the coyote window (delays 1-6), matching crossGap.
+      // The quantized walk/hold search above misses the tight delay-6 window needed for a
+      // 5-tile gap with a 2-row rise, which is supposed to be beatable.
+      for (const dir of [1, -1]) {
+        const inp = (jp, jh) => ({ left: dir < 0, right: dir > 0, jumpPressed: jp, jumpHeld: jh });
+        const approach = clone(s);
+        let alive = true;
+        for (let i = 0; i < 90 && alive && approach.onGround; i++) {
+          approach.update(inp(false, false), world);
+          if (lethal(approach)) alive = false;
+        }
+        if (!alive || approach.onGround) continue;
+        for (let delay = 1; delay <= 6; delay++) {
+          const p = clone(approach);
+          let okk = true;
+          for (let i = 0; i < delay - 1 && okk; i++) {
+            p.update(inp(false, true), world);
+            if (lethal(p) || p.onGround) okk = false;
+          }
+          if (!okk) continue;
+          p.update(inp(true, true), world);
+          if (lethal(p)) continue;
+          for (let i = 0; i < 90; i++) {
+            if (p.onGround && i > 0) break;
+            p.update(inp(false, true), world);
+            if (lethal(p)) { okk = false; break; }
+          }
+          if (!okk || !p.onGround) continue;
+          const k = key(p);
+          if (!seen.has(k)) { seen.add(k); queue.push(p); }
+        }
+      }
     }
     return { ok, reachedX, best, states, expanded, capped: !ok && expanded >= cap };
   }
@@ -117,7 +149,11 @@
       if (hl >= 0 && hr >= 0 && !plats.length) {
         const mx = maxGapWidth(hl, hr);
         reason = `the pit at columns ${gs}-${e - 1} is ${gw} tiles wide` + (hr !== hl ? ` and the far side is ${Math.abs(hr - hl)} row(s) ${hr < hl ? 'higher' : 'lower'}` : '');
-        hint = `The widest jump that works here is ${mx} tile(s). Shrink the gap to ${Math.max(1, mx)} or less, or bridge it with floating_platforms.`;
+        // Never recommend the failing width itself (an off-by-one when mx === gw).
+        const suggest = Math.min(mx, gw - 1);
+        hint = mx <= 0 || suggest < 1
+          ? 'This height change cannot be jumped. Lower the landing or bridge the pit with floating_platforms.'
+          : `The widest jump that works here is ${mx} tile(s). Shrink the gap to ${suggest} or less, or bridge it with floating_platforms.`;
       } else if (plats.length) {
         reason = `the platforms around columns ${ahead}-${e - 1} are too far apart or too high to chain-jump`;
         hint = 'Keep one-way platforms within 3 rows of each other (2 is comfortable) and 1-3 tiles apart horizontally, and make the last one within 3 tiles of the next ground.';
