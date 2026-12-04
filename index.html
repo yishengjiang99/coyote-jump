@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Coyote Jump</title>
 <meta name="description" content="A pixel platformer with coyote time, jump buffering and variable jump height.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23d98a43'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%232a1810'/%3E%3C/svg%3E">
@@ -12,61 +12,62 @@
 <main>
   <div id="stage">
     <canvas id="game" width="320" height="192" aria-label="Coyote Jump game"></canvas>
-    <div id="titlePanel" hidden>
-      <div id="loadedLevel" hidden>
-        <div id="loadedName"></div>
-        <div id="loadedPrompt"></div>
-        <div id="loadedFork" hidden></div>
-        <div class="loadedBtns">
-          <button type="button" id="btnPlayLoaded" class="primary">Play</button>
-          <button type="button" id="btnShareTitle">Share</button>
-          <button type="button" id="btnForkTitle">Fork</button>
-          <button type="button" id="btnReport" class="quiet">Report</button>
-        </div>
-        <div id="shareMsg" class="muted"></div>
-      </div>
-      <div id="levelBrowser">
-        <div class="browserHead">
-          <h3>Community levels</h3>
-          <div class="sorts">
-            <button type="button" data-sort="new" class="on">New</button>
-            <button type="button" data-sort="popular">Popular</button>
-          </div>
-        </div>
-        <div id="levelCards" class="cards" role="list"></div>
-        <button type="button" id="btnMoreLevels" hidden>More</button>
-        <div id="browserEmpty" class="muted" hidden></div>
-      </div>
-      <form id="titleGen" autocomplete="off">
-        <label for="genPrompt">Describe a level</label>
-        <input id="genPrompt" maxlength="200" placeholder="icy night with bats and two big coyote gaps" enterkeyhint="go">
-        <div class="genRow">
-          <select id="genDiff" aria-label="Difficulty">
-            <option value="easy">Easy</option>
-            <option value="normal" selected>Normal</option>
-            <option value="hard">Hard</option>
-          </select>
-          <button type="submit" id="genGo">Generate with Grok</button>
-        </div>
-        <p id="genRemain" class="muted"></p>
-        <div id="genMsg" role="status" aria-live="polite"></div>
-      </form>
-      <div class="titleExtras">
-        <button type="button" id="btnCampaign">Play campaign</button>
-        <button type="button" id="btnLoadTitle">Load JSON</button>
-      </div>
-    </div>
     <div id="shareOverlay" hidden>
       <button type="button" id="btnShareClear">Share this level</button>
       <button type="button" id="btnForkClear">Fork</button>
     </div>
   </div>
+  <button type="button" id="btnPause" hidden aria-pressed="false">PAUSE</button>
   <div id="bar">
     <button data-act="mute" type="button">SOUND: ON</button>
     <button data-act="overlay" type="button">COYOTE METER</button>
     <button type="button" id="btnLevels">CUSTOM LEVEL</button>
     <button type="button" id="btnShareBar" hidden>SHARE</button>
     <a href="https://github.com/yishengjiang99/coyote-jump" target="_blank" rel="noopener">SOURCE</a>
+  </div>
+  <div id="titlePanel" hidden>
+    <div id="loadedLevel" hidden>
+      <div id="loadedName"></div>
+      <div id="loadedPrompt"></div>
+      <div id="loadedFork" hidden></div>
+      <div class="loadedBtns">
+        <button type="button" id="btnPlayLoaded" class="primary">Play</button>
+        <button type="button" id="btnShareTitle">Share</button>
+        <button type="button" id="btnForkTitle">Fork</button>
+        <button type="button" id="btnReport" class="quiet">Report</button>
+      </div>
+      <div id="shareMsg" class="muted"></div>
+    </div>
+    <form id="titleGen" autocomplete="off">
+      <label for="genPrompt">Describe a level</label>
+      <input id="genPrompt" maxlength="200" placeholder="icy night with bats and two big coyote gaps" enterkeyhint="go">
+      <div class="genRow">
+        <select id="genDiff" aria-label="Difficulty">
+          <option value="easy">Easy</option>
+          <option value="normal" selected>Normal</option>
+          <option value="hard">Hard</option>
+        </select>
+        <button type="submit" id="genGo">Generate with Grok</button>
+      </div>
+      <p id="genRemain" class="muted"></p>
+      <div id="genMsg" role="status" aria-live="polite"></div>
+    </form>
+    <div id="levelBrowser">
+      <div class="browserHead">
+        <h3>Community levels</h3>
+        <div class="sorts">
+          <button type="button" data-sort="new" class="on">New</button>
+          <button type="button" data-sort="popular">Popular</button>
+        </div>
+      </div>
+      <div id="levelCards" class="cards" role="list"></div>
+      <button type="button" id="btnMoreLevels" hidden>More</button>
+      <div id="browserEmpty" class="muted" hidden></div>
+    </div>
+    <div class="titleExtras">
+      <button type="button" id="btnCampaign">Play campaign</button>
+      <button type="button" id="btnLoadTitle">Load JSON</button>
+    </div>
   </div>
 </main>
 <dialog id="lvlDialog" aria-labelledby="lvlTitle">

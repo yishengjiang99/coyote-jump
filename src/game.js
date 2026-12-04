@@ -15,11 +15,35 @@
   function fit() {
     const portrait = window.innerHeight > window.innerWidth;
     document.body.classList.toggle('portrait', portrait);
-    const ah = window.innerHeight - (isTouch ? (portrait ? 150 : 8) : 56), aw = window.innerWidth - 8;
-    let s = Math.min(aw / VW, ah / VH);
+    const onTitle = document.body.classList.contains('title');
+    const reserved = onTitle ? 24 : (isTouch ? (portrait ? 150 : 8) : 56);
+    const aw = window.innerWidth - 16;
+    let ah = window.innerHeight - reserved;
+    if (onTitle) {
+      const cap = portrait
+        ? window.innerHeight * 0.32
+        : (window.innerHeight >= 700 ? window.innerHeight - 360 : Math.max(120, window.innerHeight * 0.42));
+      ah = Math.min(ah, cap);
+    }
+    let s = Math.min(Math.max(aw, 1) / VW, Math.max(ah, 1) / VH);
     if (s >= 2) s = Math.floor(s);
+    if (s < 0.5) s = 0.5;
     canvas.style.width = Math.floor(VW * s) + 'px';
     canvas.style.height = Math.floor(VH * s) + 'px';
+  }
+  function syncShell() {
+    const onTitle = G.mode === 'title';
+    if (document.body.classList.contains('title') !== onTitle) {
+      document.body.classList.toggle('title', onTitle);
+      fit();
+    }
+    const pb = document.getElementById('btnPause');
+    if (pb) {
+      const show = G.mode === 'play' || paused;
+      pb.hidden = !show || onTitle;
+      pb.textContent = paused ? 'RESUME' : 'PAUSE';
+      pb.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    }
   }
   window.addEventListener('resize', fit); fit();
 
@@ -49,15 +73,33 @@
     if (e.code === 'Enter') latch.start = true;
     if (e.code === 'KeyM') Sound.toggleMute();
     if (e.code === 'KeyC') overlayOn = !overlayOn;
-    if (e.code === 'KeyP' || e.code === 'Escape') paused = !paused;
+    if (e.code === 'KeyP' || e.code === 'Escape') setPaused(!paused);
   });
   window.addEventListener('keyup', (e) => held.delete(e.code));
-  window.addEventListener('blur', () => { held.clear(); touch.left = touch.right = touch.jump = false; if (G.mode === 'play') paused = true; });
+  function setPaused(v) {
+    paused = !!v;
+    const b = document.getElementById('btnPause');
+    if (b) {
+      b.textContent = paused ? 'RESUME' : 'PAUSE';
+      b.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    }
+  }
+  function resumePlay() { if (paused) setPaused(false); }
+
+  window.addEventListener('blur', () => {
+    held.clear();
+    touch.left = touch.right = touch.jump = false;
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && G.mode === 'play') setPaused(true);
+  });
 
   document.querySelectorAll('[data-act]').forEach((b) => {
     const act = b.dataset.act;
     const down = (e) => {
       e.preventDefault(); Sound.init(); b.classList.add('on');
+      if (act === 'pause') { setPaused(!paused); b.classList.remove('on'); return; }
+      if (paused && (act === 'jump' || act === 'left' || act === 'right')) resumePlay();
       if (act === 'jump') { touch.jump = true; pressJump(); latch.start = true; }
       else if (act === 'mute') { Sound.toggleMute(); b.textContent = Sound.muted ? 'SOUND: OFF' : 'SOUND: ON'; b.classList.remove('on'); }
       else if (act === 'overlay') { overlayOn = !overlayOn; b.classList.remove('on'); }
@@ -68,7 +110,25 @@
     ['pointerup', 'pointercancel', 'pointerleave'].forEach((n) => b.addEventListener(n, up));
     b.addEventListener('contextmenu', (e) => e.preventDefault());
   });
-  canvas.addEventListener('pointerdown', () => { Sound.init(); latch.start = true; if (paused) paused = false; });
+  function onSurfacePointer(e) {
+    Sound.init();
+    if (paused) { resumePlay(); return; }
+    latch.start = true;
+  }
+  canvas.addEventListener('pointerdown', onSurfacePointer);
+  canvas.addEventListener('touchstart', onSurfacePointer, { passive: true });
+  const stage = document.getElementById('stage');
+  if (stage) {
+    const onStage = (e) => {
+      if (e.target === canvas) return;
+      if (paused) { Sound.init(); resumePlay(); }
+    };
+    stage.addEventListener('pointerdown', onStage);
+    stage.addEventListener('touchstart', onStage, { passive: true });
+  }
+  document.getElementById('btnPause').addEventListener('pointerdown', (e) => {
+    e.preventDefault(); e.stopPropagation(); Sound.init(); setPaused(!paused);
+  });
   const muteBtn = document.querySelector('[data-act="mute"]');
   if (muteBtn && Sound.muted) muteBtn.textContent = 'SOUND: OFF';
 
@@ -437,8 +497,10 @@
 
   // ---------- loop: fixed timestep + interpolated render ----------
   loadLevel(0, 'title'); G.player.reset(-100, -100);
+  syncShell();
   let last = performance.now(), acc = 0;
   function frame(now) {
+    syncShell();
     acc += Math.min(0.25, (now - last) / 1000); last = now;
     while (acc >= DT) { step(); acc -= DT; }
     render(paused ? 1 : acc / DT);
@@ -468,8 +530,9 @@
       }, autoplay);
     },
     get mode() { return G.mode; },
+    fit,
     get custom() { return !!G.src.custom; },
     get meta() { return G.src.custom ? { id: G.src.id || '', name: G.src.name, prompt: G.src.prompt || '', forked_from: G.src.forked_from || '', parent_name: G.src.parent_name || '' } : null; },
   };
-  window.__game = { G, step, loadLevel, Core, readInput, get paused() { return paused; } };
+  window.__game = { G, step, loadLevel, Core, readInput, get paused() { return paused; }, setPaused, resumePlay };
 })();
