@@ -4,7 +4,11 @@
   "description": "Pixel platformer with coyote time, jump buffering and variable jump height.",
   "private": true,
   "scripts": {
-    "test": "node --test test/core.test.js test/solvable.test.js test/levelgen.test.js test/server.test.js"
+    "test": "node --experimental-sqlite --test-force-exit --test test/core.test.js test/solvable.test.js test/levelgen.test.js test/store.test.js test/server.test.js test/mcp.test.js"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76"
+  }
 }

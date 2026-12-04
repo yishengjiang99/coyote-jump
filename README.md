@@ -70,17 +70,42 @@ Plug it in (no keys are stored in this repo):
   ```
 - **MCP (stdio):** `node tools/mcp-server.js`, e.g. `{"command":"node","args":["/path/to/coyote-jump/tools/mcp-server.js"]}`.
 - **CLI:** `node tools/cli.js apply examples/calls.json`, `validate level.json`, `url level.json`, `tools anthropic`.
-- **Play a level:** `?level=<base64url JSON>`, `?level_url=<url to JSON>`, or paste JSON via "Custom level" in the game.
+- **Play a level:** `?l=<id>` (short community link), `?level=<base64url JSON>`, `?level_url=<url to JSON>`,
+  or paste JSON via "Load JSON" in the game.
   Sample: [`?level_url=examples/sample-level.json`](https://grepawk.com/jumper/?level_url=examples/sample-level.json).
 
-### Generate with Grok (grepawk.com/jumper)
+### Generate, share, and browse (grepawk.com/jumper)
 
-The title screen has a "Generate a level with Grok" button. `server/jumper-api.js` (no dependencies) exposes
-`POST /jumper/api/generate {prompt?, difficulty?}`, runs an agent loop against the xAI API using these tools
-(max 4 model turns, 90 s timeout), validates the result server-side and returns the level JSON. Limits: 3 per
-IP per hour and 100 per day overall (persisted), 1 at a time, prompt capped at 200 characters. The key comes only from the
-`XAI_API_TOKEN` environment variable (systemd `EnvironmentFile`), never from the repo. Deploy with
-`deploy/install.sh`. The GitHub Pages build calls the same API (CORS allowed).
+The title screen has a prominent **Describe a level** box (200-character cap, difficulty, remaining-generation
+count) and a scrollable **community level** browser (new or popular) with mini-map cards. Tap a card to play it.
+After a Grok generation or a pasted custom level, the server stores a validated copy under an 8-character id.
+Share copies `https://grepawk.com/jumper/?l=<id>` (uses the system share sheet on phones). Fork makes your own
+editable copy (token in `localStorage`) and shows "forked from X". Unknown ids fall back to the built-in campaign.
+
+`server/jumper-api.js` exposes:
+
+- `POST /jumper/api/generate {prompt?, difficulty?}` — Grok agent loop (max 4 model turns, 90 s), auto-saves, returns `{level, id, url}`.
+- `GET /jumper/api/levels?sort=new|popular&cursor=` — paginated community list (no full JSON).
+- `POST /jumper/api/levels` / `GET /jumper/api/levels/:id` — save or load a validated level (64 KB cap).
+- `POST /jumper/api/levels/:id/fork` and `.../report` — fork, or flag for moderation (hidden after 3 unique reports).
+
+Limits: 3 Grok generations per IP per hour and 100 per day overall (persisted), 1 at a time; 20 saves/forks per IP per hour;
+prompt capped at 200 characters. The key comes only from the `XAI_API_TOKEN` environment variable (systemd
+`EnvironmentFile`), never from the repo. Community levels live in SQLite at `/var/lib/coyote-jumper/levels.sqlite`.
+Deploy with `deploy/install.sh`. The GitHub Pages build calls the same API (CORS allowed).
+
+### Use from Claude
+
+Add a custom connector: Claude → Settings → Connectors → Add custom connector.
+
+- URL: `https://grepawk.com/jumper/mcp`
+- Authentication: none
+
+This is a Streamable HTTP MCP server. Tools cover building a level (the same components as `tools.json`),
+`validate_level`, `save_level` / `share_level` (stores the level and returns the `?l=` play link),
+`get_level`, `list_levels` / `browse_levels`, and `fork_level`. There is no Grok generation over MCP, so calls
+are free (rate-limited to 120 tool calls and 20 saves/forks per IP per hour). Sessions are stateful with a
+30-minute TTL. The local stdio server is unchanged: `node tools/mcp-server.js`.
 
 ## Tests
 
@@ -90,7 +115,7 @@ npm test
 
 Unit tests cover the coyote window (exactly 6 ticks), no double jump, the jump buffer, variable jump
 height, collision, enemies, a search that proves every level can be traversed, the level schema, every
-component and tool, the validator, the CLI and MCP server, and the backend (against a mock Grok server). Optional
+component and tool, the validator, the CLI and MCP server, and the backend (against a mock Grok server), the SQLite community store, share/fork/list, and the Streamable HTTP MCP server. Optional
 browser checks with Playwright (`test/e2e.cjs`, `test/bot.cjs`) load the page, fail on any JS error,
 and have a bot clear levels 1 and 2 using only late (coyote) jumps.
 

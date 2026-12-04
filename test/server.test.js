@@ -23,7 +23,8 @@ function mockXai(script) {
 
 async function boot(script, env) {
   const x = await mockXai(script);
-  const cfg = config(Object.assign({ XAI_API_TOKEN: SECRET, XAI_BASE_URL: x.url, STATE_FILE: path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cj-')), 'state.json'), MAX_TURNS: '3' }, env));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cj-'));
+  const cfg = config(Object.assign({ XAI_API_TOKEN: SECRET, XAI_BASE_URL: x.url, STATE_FILE: path.join(dir, 'state.json'), DB_PATH: path.join(dir, 'levels.sqlite'), EXAMPLES_DIR: '', MAX_TURNS: '3' }, env));
   const api = createServer(cfg);
   await new Promise((r) => api.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${api.address().port}`;
@@ -114,4 +115,94 @@ test('cleanPrompt strips control characters and caps length', () => {
   assert.strictEqual(cleanPrompt('a\u0000b\r\nc', 10), 'a b c');
   assert.strictEqual(cleanPrompt('x'.repeat(300), 200).length, 200);
   assert.strictEqual(cleanPrompt(undefined, 200), '');
+});
+
+const { LevelStore } = require('../server/store.js');
+
+test('POST/GET /api/levels saves a validated level, rejects invalid/huge/blocked, rate-limits saves', async () => {
+  const t = await boot(GOOD, { SAVE_IP_LIMIT: '2' });
+  const level = JSON.parse(fs.readFileSync(path.join(__dirname, '../examples/sample-level.json'), 'utf8'));
+  try {
+    const save = (body, headers) => fetch(t.base + '/jumper/api/levels', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json', 'x-real-ip': '9.9.9.9' }, headers), body: JSON.stringify(body) });
+    const r = await save({ level, prompt: 'night bats <b>bold</b>', author_label: 'Ada' });
+    const j = await r.json();
+    assert.strictEqual(r.status, 200, JSON.stringify(j));
+    assert.ok(j.ok && /^[a-z0-9]{8}$/.test(j.id) && j.url.includes('?l=' + j.id) && j.edit_token);
+    assert.match(j.prompt, /bold/);
+    assert.ok(j.summary && j.summary.w === 123);
+    const got = await (await fetch(t.base + '/jumper/api/levels/' + j.id, { headers: { 'x-real-ip': '1.2.3.4' } })).json();
+    assert.ok(got.ok && got.level && got.level.name === 'Moonlit Ledges' && got.plays === 1);
+    const got2 = await (await fetch(t.base + '/jumper/api/levels/' + j.id, { headers: { 'x-real-ip': '1.2.3.4' } })).json();
+    assert.strictEqual(got2.plays, 1, 'same IP does not double-count within the window');
+    const miss = await fetch(t.base + '/jumper/api/levels/zzzzzzzz');
+    assert.strictEqual(miss.status, 404);
+    const trav = await fetch(t.base + '/jumper/api/levels/../../etc/passwd');
+    assert.ok(trav.status === 404 || trav.status === 400);
+    const bad = await save({ level: { version: 1, name: 'Nope' } });
+    assert.strictEqual(bad.status, 400);
+    const slur = await save({ level, prompt: 'a faggot night' });
+    assert.strictEqual(slur.status, 400);
+    assert.strictEqual((await slur.json()).code, 'blocked');
+    const r2 = await save({ level: Object.assign({}, level, { name: 'Copy Two' }) });
+    assert.strictEqual(r2.status, 200);
+    const r3 = await save({ level: Object.assign({}, level, { name: 'Copy Three' }) });
+    const j3 = await r3.json();
+    assert.strictEqual(r3.status, 429);
+    assert.match(j3.error, /save or fork/i);
+  } finally { t.close(); }
+});
+
+test('list, fork (parent shown), report hides from the browser after 3 unique IPs', async () => {
+  const t = await boot(GOOD);
+  const level = JSON.parse(fs.readFileSync(path.join(__dirname, '../examples/sample-level.json'), 'utf8'));
+  try {
+    const save = await (await fetch(t.base + '/jumper/api/levels', { method: 'POST', headers: { 'content-type': 'application/json', 'x-real-ip': '9.9.9.9' }, body: JSON.stringify({ level, prompt: 'moonlit' }) })).json();
+    const fork = await fetch(t.base + '/jumper/api/levels/' + save.id + '/fork', { method: 'POST', headers: { 'content-type': 'application/json', 'x-real-ip': '8.8.8.8' }, body: '{}' });
+    const fj = await fork.json();
+    assert.strictEqual(fork.status, 200, JSON.stringify(fj));
+    assert.ok(fj.id !== save.id && fj.forked_from === save.id && fj.parent_name === 'Moonlit Ledges' && fj.edit_token);
+    const list = await (await fetch(t.base + '/jumper/api/levels?sort=new')).json();
+    assert.ok(list.items.length >= 2);
+    const forkItem = list.items.find((i) => i.id === fj.id);
+    assert.ok(forkItem && forkItem.forked_from === save.id && forkItem.parent_name === 'Moonlit Ledges' && forkItem.summary);
+    assert.ok(!('level' in forkItem));
+    for (const ip of ['1.1.1.1', '2.2.2.2', '3.3.3.3']) {
+      const rp = await fetch(t.base + '/jumper/api/levels/' + save.id + '/report', { method: 'POST', headers: { 'x-real-ip': ip } });
+      assert.strictEqual(rp.status, 200);
+    }
+    const after = await (await fetch(t.base + '/jumper/api/levels?sort=new')).json();
+    assert.ok(after.items.every((i) => i.id !== save.id), 'reported parent hidden from list');
+    assert.ok(after.items.some((i) => i.id === fj.id), 'fork still listed');
+  } finally { t.close(); }
+});
+
+test('generate auto-saves and returns an id and play url', async () => {
+  const t = await boot(GOOD);
+  try {
+    const r = await t.post({ prompt: 'sky walk', difficulty: 'easy' });
+    const j = await r.json();
+    assert.strictEqual(r.status, 200, JSON.stringify({ ok: j.ok, id: j.id, err: j.error }));
+    assert.ok(j.id && j.url && j.url.endsWith('?l=' + j.id) && j.edit_token);
+    const got = await (await fetch(t.base + '/jumper/api/levels/' + j.id)).json();
+    assert.ok(got.ok && got.level.name === 'Mock');
+  } finally { t.close(); }
+});
+
+test('list pagination cursor returns the next page', async () => {
+  const t = await boot(GOOD);
+  const level = JSON.parse(fs.readFileSync(path.join(__dirname, '../examples/sample-level.json'), 'utf8'));
+  try {
+    for (let i = 0; i < 5; i++) {
+      const name = 'Lv' + i;
+      const spec = Object.assign({}, level, { name });
+      const r = await fetch(t.base + '/jumper/api/levels', { method: 'POST', headers: { 'content-type': 'application/json', 'x-real-ip': '5.5.5.' + i }, body: JSON.stringify({ level: spec }) });
+      assert.strictEqual(r.status, 200, await r.text());
+    }
+    const p1 = await (await fetch(t.base + '/jumper/api/levels?sort=new&limit=2')).json();
+    assert.strictEqual(p1.items.length, 2);
+    assert.ok(p1.next_cursor);
+    const p2 = await (await fetch(t.base + '/jumper/api/levels?sort=new&limit=2&cursor=' + encodeURIComponent(p1.next_cursor))).json();
+    assert.ok(p2.items.length >= 1);
+    assert.ok(p2.items.every((i) => i.id !== p1.items[0].id && i.id !== p1.items[1].id));
+  } finally { t.close(); }
 });

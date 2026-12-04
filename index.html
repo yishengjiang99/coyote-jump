@@ -12,34 +12,69 @@
 <main>
   <div id="stage">
     <canvas id="game" width="320" height="192" aria-label="Coyote Jump game"></canvas>
-    <div id="titleActions" hidden>
-      <button type="button" id="btnGenTitle">&#10024; GENERATE A LEVEL WITH GROK</button>
-      <button type="button" id="btnLoadTitle">LOAD LEVEL JSON</button>
+    <div id="titlePanel" hidden>
+      <div id="loadedLevel" hidden>
+        <div id="loadedName"></div>
+        <div id="loadedPrompt"></div>
+        <div id="loadedFork" hidden></div>
+        <div class="loadedBtns">
+          <button type="button" id="btnPlayLoaded" class="primary">Play</button>
+          <button type="button" id="btnShareTitle">Share</button>
+          <button type="button" id="btnForkTitle">Fork</button>
+          <button type="button" id="btnReport" class="quiet">Report</button>
+        </div>
+        <div id="shareMsg" class="muted"></div>
+      </div>
+      <div id="levelBrowser">
+        <div class="browserHead">
+          <h3>Community levels</h3>
+          <div class="sorts">
+            <button type="button" data-sort="new" class="on">New</button>
+            <button type="button" data-sort="popular">Popular</button>
+          </div>
+        </div>
+        <div id="levelCards" class="cards" role="list"></div>
+        <button type="button" id="btnMoreLevels" hidden>More</button>
+        <div id="browserEmpty" class="muted" hidden></div>
+      </div>
+      <form id="titleGen" autocomplete="off">
+        <label for="genPrompt">Describe a level</label>
+        <input id="genPrompt" maxlength="200" placeholder="icy night with bats and two big coyote gaps" enterkeyhint="go">
+        <div class="genRow">
+          <select id="genDiff" aria-label="Difficulty">
+            <option value="easy">Easy</option>
+            <option value="normal" selected>Normal</option>
+            <option value="hard">Hard</option>
+          </select>
+          <button type="submit" id="genGo">Generate with Grok</button>
+        </div>
+        <p id="genRemain" class="muted"></p>
+        <div id="genMsg" role="status" aria-live="polite"></div>
+      </form>
+      <div class="titleExtras">
+        <button type="button" id="btnCampaign">Play campaign</button>
+        <button type="button" id="btnLoadTitle">Load JSON</button>
+      </div>
+    </div>
+    <div id="shareOverlay" hidden>
+      <button type="button" id="btnShareClear">Share this level</button>
+      <button type="button" id="btnForkClear">Fork</button>
     </div>
   </div>
   <div id="bar">
     <button data-act="mute" type="button">SOUND: ON</button>
     <button data-act="overlay" type="button">COYOTE METER</button>
     <button type="button" id="btnLevels">CUSTOM LEVEL</button>
+    <button type="button" id="btnShareBar" hidden>SHARE</button>
     <a href="https://github.com/yishengjiang99/coyote-jump" target="_blank" rel="noopener">SOURCE</a>
   </div>
 </main>
 <dialog id="lvlDialog" aria-labelledby="lvlTitle">
   <form method="dialog" id="lvlClose"><button class="x" aria-label="Close">&times;</button></form>
-  <h2 id="lvlTitle">Custom levels</h2>
-  <section>
-    <h3>Generate with Grok</h3>
-    <p class="muted">Grok designs a level with the level-component tools, and the server checks it is beatable. Takes 10&ndash;40 seconds.</p>
-    <label>Theme or style (optional) <input id="genPrompt" maxlength="200" placeholder="icy night level with lots of bats"></label>
-    <label>Difficulty <select id="genDiff"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></label>
-    <button type="button" id="genGo" class="primary">Generate &amp; play</button>
-  </section>
-  <section>
-    <h3>Load level JSON</h3>
-    <p class="muted">Paste a level (<a href="https://github.com/yishengjiang99/coyote-jump/blob/main/docs/LEVEL_FORMAT.md" target="_blank" rel="noopener">format</a>), or use <code>?level=&lt;base64url&gt;</code> / <code>?level_url=&lt;url&gt;</code>.</p>
-    <textarea id="lvlJson" rows="5" spellcheck="false" placeholder='{"version":1,"name":"MY LEVEL", ...}'></textarea>
-    <button type="button" id="lvlLoad">Validate &amp; play</button>
-  </section>
+  <h2 id="lvlTitle">Load a level</h2>
+  <p class="muted">Paste a level (<a href="https://github.com/yishengjiang99/coyote-jump/blob/main/docs/LEVEL_FORMAT.md" target="_blank" rel="noopener">format</a>), or use <code>?l=&lt;id&gt;</code> / <code>?level=&lt;base64url&gt;</code> / <code>?level_url=&lt;url&gt;</code>.</p>
+  <textarea id="lvlJson" rows="7" spellcheck="false" placeholder='{"version":1,"name":"MY LEVEL", ...}'></textarea>
+  <button type="button" id="lvlLoad" class="primary">Validate &amp; play</button>
   <div id="lvlMsg" role="status" aria-live="polite"></div>
   <div id="lvlActions"></div>
 </dialog>
@@ -56,6 +91,7 @@
 <script src="src/solver.js"></script>
 <script src="src/validate.js"></script>
 <script src="src/levelurl.js"></script>
+<script src="src/minimap.js"></script>
 <script src="src/audio.js"></script>
 <script src="src/gfx.js"></script>
 <script src="src/game.js"></script>

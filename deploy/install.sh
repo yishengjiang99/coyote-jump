@@ -15,6 +15,13 @@ SNIPPET=/etc/nginx/snippets/coyote-jumper.locations.conf
 cd "$APP"
 git pull --ff-only -q || echo "git pull skipped"
 
+# 0. Node dependencies (MCP SDK). Never install dev deps.
+if [ -f package-lock.json ]; then
+  npm ci --omit=dev --no-audit --no-fund
+else
+  npm install --omit=dev --no-audit --no-fund
+fi
+
 # 1. static files (only what the browser needs)
 mkdir -p "$WEB"
 rsync -a --delete --exclude='.git' --include='/index.html' --include='/style.css' --include='/tools.json' \
@@ -36,12 +43,15 @@ systemctl enable coyote-jumper >/dev/null 2>&1 || true
 systemctl restart coyote-jumper
 
 # 4. nginx: snippet + one include line in the grepawk.com server block
+mkdir -p /root/nginx-backups
+BK=/root/nginx-backups/finalcut.coyote-jumper.$(date +%Y%m%d%H%M%S)
+cp -a "$SITE" "$BK.site"
+if [ -f "$SNIPPET" ]; then cp -a "$SNIPPET" "$BK.snippet"; fi
+echo "nginx backup: $BK.site"
+
 install -m 644 "$APP/deploy/nginx-jumper.locations.conf" "$SNIPPET"
 if ! grep -q 'BEGIN coyote-jumper' "$SITE"; then
   grep -q '^    # Serve static files' "$SITE" || { echo "nginx anchor not found in $SITE; not editing"; exit 1; }
-  mkdir -p /root/nginx-backups
-  BK=/root/nginx-backups/finalcut.before-coyote-jumper.$(date +%Y%m%d%H%M%S)
-  cp -a "$SITE" "$BK"; echo "nginx backup: $BK"
   python3 - "$SITE" <<'PY'
 import sys
 p = sys.argv[1]; s = open(p).read()
@@ -50,9 +60,13 @@ anchor = "    # Serve static files"
 i = s.index(anchor)
 open(p, 'w').write(s[:i] + block + s[i:])
 PY
-  if ! nginx -t 2>/dev/null; then echo "nginx -t failed, restoring backup"; cp -a "$BK" "$SITE"; nginx -t; exit 1; fi
-else
-  nginx -t 2>/dev/null || { echo "nginx -t failed"; exit 1; }
+fi
+if ! nginx -t 2>/dev/null; then
+  echo "nginx -t failed, restoring backup"
+  cp -a "$BK.site" "$SITE"
+  if [ -f "$BK.snippet" ]; then cp -a "$BK.snippet" "$SNIPPET"; fi
+  nginx -t
+  exit 1
 fi
 systemctl reload nginx
 sleep 1

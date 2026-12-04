@@ -1,5 +1,5 @@
 [Unit]
-Description=Coyote Jump level generator API (grepawk.com/jumper/api, Grok agent loop)
+Description=Coyote Jump level generator API (grepawk.com/jumper/api, Grok agent loop, MCP)
 After=network-online.target
 Wants=network-online.target
 
@@ -8,13 +8,14 @@ Type=simple
 WorkingDirectory=/opt/coyote-jumper
 # XAI_API_TOKEN lives here (root:root 0600; systemd reads it before dropping privileges)
 EnvironmentFile=/etc/coyote-jumper.env
-Environment=NODE_ENV=production PORT=8793 HOST=127.0.0.1 STATE_FILE=/var/lib/coyote-jumper/state.json
-ExecStart=/usr/bin/node server/jumper-api.js
+Environment=NODE_ENV=production PORT=8793 HOST=127.0.0.1 STATE_FILE=/var/lib/coyote-jumper/state.json DB_PATH=/var/lib/coyote-jumper/levels.sqlite PUBLIC_BASE=https://grepawk.com/jumper
+# node:sqlite is experimental on Node 22; the flag is safe on later versions too.
+ExecStart=/usr/bin/node --experimental-sqlite server/jumper-api.js
 Restart=on-failure
 RestartSec=3
 User=www-data
 Group=www-data
-# /var/lib/coyote-jumper holds the rate-limit counters
+# /var/lib/coyote-jumper holds rate-limit state and the SQLite community-level DB
 StateDirectory=coyote-jumper
 MemoryMax=256M
 NoNewPrivileges=true

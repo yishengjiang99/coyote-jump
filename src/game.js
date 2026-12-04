@@ -35,6 +35,12 @@
   const dialogOpen = () => !!document.querySelector('dialog[open]');
   window.addEventListener('keydown', (e) => {
     if (dialogOpen()) return;
+    const tag = e.target && e.target.tagName;
+    if (tag && /^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+    if (e.target && e.target.closest && e.target.closest('#levelBrowser, #titleGen, #loadedLevel, #shareOverlay')) {
+      if (!/^(Space|Enter)$/.test(e.code)) return;
+      if (e.code === 'Enter' && e.target.closest('#titleGen')) return;
+    }
     if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
     Sound.init();
     if (e.repeat) return;
@@ -385,18 +391,12 @@
     drawScene(a);
     const m = G.mode;
     if (m === 'title') {
-      ctx.fillStyle = 'rgba(10,8,24,0.45)'; ctx.fillRect(0, 0, VW, VH);
+      ctx.fillStyle = 'rgba(10,8,24,0.28)'; ctx.fillRect(0, 0, VW, VH);
       const bob = Math.round(Math.sin(G.t * 3) * 2);
-      textC(ctx, 'COYOTE', VW / 2, 26 + bob, '#ffd23a', 6, '#7a3a10');
-      textC(ctx, 'JUMP', VW / 2, 60 + bob, '#ffffff', 6, '#7a3a10');
-      ctx.save(); ctx.translate(266, 70 + bob); ctx.scale(3, 3); ctx.drawImage(Gfx.sprites.coyote.l.idle[0], -8, -16); ctx.restore();
-      textC(ctx, G.src.custom ? 'CUSTOM LEVEL: ' + G.src.name : 'A PLATFORMER THAT FORGIVES LATE JUMPS', VW / 2, 98, G.src.custom ? '#4ade80' : '#ffe9c0', 1, '#000');
-      panel(60, 110, 200, 44);
-      textC(ctx, 'ARROWS/WASD: MOVE   SPACE: JUMP', VW / 2, 116, '#ffffff', 1);
-      textC(ctx, 'HOLD JUMP = HIGH   TAP = HOP', VW / 2, 124, '#cfe0f0', 1);
-      textC(ctx, 'STOMP ENEMIES   GRAB COINS', VW / 2, 132, '#cfe0f0', 1);
-      textC(ctx, 'M: SOUND   C: COYOTE METER   P: PAUSE', VW / 2, 144, '#9fb6c8', 1);
-      if (blink()) textC(ctx, isTouch ? 'TAP TO START' : 'PRESS ENTER OR SPACE', VW / 2, 166, '#4ade80', 2, '#05301a');
+      textC(ctx, 'COYOTE', VW / 2, 14 + bob, '#ffd23a', 5, '#7a3a10');
+      textC(ctx, 'JUMP', VW / 2, 40 + bob, '#ffffff', 5, '#7a3a10');
+      ctx.save(); ctx.translate(254, 46 + bob); ctx.scale(2.2, 2.2); ctx.drawImage(Gfx.sprites.coyote.l.idle[0], -8, -16); ctx.restore();
+      textC(ctx, G.src.custom ? (G.src.name || 'CUSTOM LEVEL') : 'A PLATFORMER THAT FORGIVES LATE JUMPS', VW / 2, 56, G.src.custom ? '#4ade80' : '#ffe9c0', 1, '#000');
       return;
     }
     drawHUD();
@@ -404,7 +404,7 @@
       const al = Math.min(1, G.banner / 30);
       ctx.globalAlpha = al; panel(60, 30, 200, 30);
       textC(ctx, 'LEVEL ' + (G.levelIndex + 1) + ': ' + G.level.name, VW / 2, 36, '#ffd23a', 2);
-      textC(ctx, G.src.custom ? 'CUSTOM LEVEL' : TIPS[G.levelIndex], VW / 2, 52, '#ffffff', 1);
+      textC(ctx, G.src.custom ? (G.src.forked_from ? 'FORKED LEVEL' : 'CUSTOM LEVEL') : TIPS[G.levelIndex], VW / 2, 52, '#ffffff', 1);
       ctx.globalAlpha = 1;
     }
     if (m === 'clear') {
@@ -453,11 +453,25 @@
     loadLevel(0, 'title'); G.player.reset(-100, -100);
     if (autoplay) { sfx.start(); startRun(); }
   }
+  function safeName(s) { return String(s == null ? 'CUSTOM' : s).replace(/[^A-Za-z0-9 !?.'-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20).toUpperCase() || 'CUSTOM'; }
+  function safeText(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n || 200); }
   window.Game = {
     useBuiltIn(autoplay) { setSource(Levels, autoplay); },
-    useCustom(spec, autoplay) { setSource({ count: 1, custom: true, name: String(spec.name).toUpperCase(), create: () => Levels.compile(spec) }, autoplay); },
+    useCustom(spec, autoplay, meta) {
+      meta = meta || {};
+      setSource({
+        count: 1, custom: true,
+        name: safeName(meta.name || spec.name),
+        prompt: safeText(meta.prompt, 200),
+        id: meta.id || '',
+        forked_from: meta.forked_from || '',
+        parent_name: safeName(meta.parent_name || '').replace(/^CUSTOM$/, '') || safeText(meta.parent_name, 20),
+        create: () => Levels.compile(spec),
+      }, autoplay);
+    },
     get mode() { return G.mode; },
     get custom() { return !!G.src.custom; },
+    get meta() { return G.src.custom ? { id: G.src.id || '', name: G.src.name, prompt: G.src.prompt || '', forked_from: G.src.forked_from || '', parent_name: G.src.parent_name || '' } : null; },
   };
   window.__game = { G, step, loadLevel, Core, readInput, get paused() { return paused; } };
 })();
