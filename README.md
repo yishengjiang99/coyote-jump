@@ -102,7 +102,7 @@ Add a custom connector: Claude → Settings → Connectors → Add custom connec
 - Authentication: none
 
 This is a Streamable HTTP MCP server. There is no Grok generation over MCP, so calls are free (rate-limited
-to 120 tool calls and 20 saves/forks/updates per IP per hour). Sessions are stateful with a 30-minute TTL.
+to 2000 tool calls and 20 saves/forks/updates per IP per hour). Sessions are stateful with a 30-minute TTL.
 The local stdio server is unchanged: `node tools/mcp-server.js`.
 
 Typical multi-turn flow:

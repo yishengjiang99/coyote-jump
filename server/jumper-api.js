@@ -33,7 +33,7 @@ function config(env) {
     maxTurns: n('MAX_TURNS', 4), timeoutMs: n('TIMEOUT_S', 90) * 1000, maxConcurrent: n('MAX_CONCURRENT', 1),
     maxPrompt: 200,
     saveIpLimit: n('SAVE_IP_LIMIT', 20),
-    mcpIpLimit: n('MCP_IP_LIMIT', 120),
+    mcpIpLimit: n('MCP_IP_LIMIT', 2000),
     maxLevelBytes: n('MAX_LEVEL_BYTES', 65536),
     sessionTtlMs: n('MCP_SESSION_TTL_S', 1800) * 1000,
     maxMcpSessions: n('MAX_MCP_SESSIONS', 40),
