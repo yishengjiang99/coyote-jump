@@ -1,0 +1,1632 @@
+{
+  "cond": "C",
+  "task": "T1",
+  "rep": "1",
+  "model": "grok-4.20-0309-non-reasoning",
+  "turns": 6,
+  "usage": {
+    "prompt": 46460,
+    "completion": 3207
+  },
+  "error": null,
+  "final": "Level saved with ID cf61ads2.",
+  "opened": [],
+  "toolCalls": [
+    {
+      "turn": 0,
+      "name": "new_level",
+      "args": {
+        "name": "night_bats",
+        "theme": "hollow",
+        "palette": {
+          "base": "hollow",
+          "sky": [
+            "#000022",
+            "#110033",
+            "#220044"
+          ],
+          "sun": "#112233",
+          "far": "#334455",
+          "mid": "#445566",
+          "grass": "#556677",
+          "grassHi": "#667788",
+          "dirt": "#778899",
+          "dirtDk": "#8899aa",
+          "stone": "#99aabb",
+          "clouds": false,
+          "stars": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "start_area",
+      "args": {
+        "length": 10,
+        "top": 5
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "ground",
+      "args": {
+        "length": 15,
+        "top": 5,
+        "coins": 5
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "gap",
+      "args": {
+        "width": 5,
+        "next_top": 5,
+        "coins": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "ground",
+      "args": {
+        "length": 10,
+        "top": 5,
+        "coins": 3
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "coyote_challenge",
+      "args": {
+        "gap_width": 5,
+        "runway": 8,
+        "landing": 6,
+        "rise": 0,
+        "checkpoint": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "ground",
+      "args": {
+        "length": 12,
+        "top": 5,
+        "coins": 4
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "enemy_gauntlet",
+      "args": {
+        "kinds": [
+          "bat",
+          "bat"
+        ],
+        "count": 3,
+        "coins": 6
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "ground",
+      "args": {
+        "length": 15,
+        "top": 5,
+        "coins": 5
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "gap",
+      "args": {
+        "width": 5,
+        "next_top": 4,
+        "coins": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "ground",
+      "args": {
+        "length": 10,
+        "top": 4,
+        "coins": 3
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "coyote_challenge",
+      "args": {
+        "gap_width": 5,
+        "runway": 7,
+        "landing": 5,
+        "rise": 0,
+        "checkpoint": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "ground",
+      "args": {
+        "length": 12,
+        "top": 4,
+        "coins": 4
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "enemy_gauntlet",
+      "args": {
+        "kinds": [
+          "bat"
+        ],
+        "count": 1,
+        "coins": 3
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "end_area",
+      "args": {
+        "length": 8
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "validate_level",
+      "args": {
+        "level": {
+          "name": "night_bats",
+          "theme": "hollow",
+          "palette": {
+            "base": "hollow",
+            "sky": [
+              "#000022",
+              "#110033",
+              "#220044"
+            ],
+            "sun": "#112233",
+            "far": "#334455",
+            "mid": "#445566",
+            "grass": "#556677",
+            "grassHi": "#667788",
+            "dirt": "#778899",
+            "dirtDk": "#8899aa",
+            "stone": "#99aabb",
+            "clouds": false,
+            "stars": true
+          },
+          "components": [
+            {
+              "type": "start_area",
+              "length": 10,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "length": 15,
+              "top": 5,
+              "coins": 5
+            },
+            {
+              "type": "gap",
+              "width": 5,
+              "next_top": 5,
+              "coins": true
+            },
+            {
+              "type": "ground",
+              "length": 10,
+              "top": 5,
+              "coins": 3
+            },
+            {
+              "type": "coyote_challenge",
+              "gap_width": 5,
+              "runway": 8,
+              "landing": 6,
+              "rise": 0,
+              "checkpoint": true
+            },
+            {
+              "type": "ground",
+              "length": 12,
+              "top": 5,
+              "coins": 4
+            },
+            {
+              "type": "enemy_gauntlet",
+              "length": 14,
+              "kinds": [
+                "bat",
+                "bat"
+              ],
+              "count": 3,
+              "coins": 6
+            },
+            {
+              "type": "ground",
+              "length": 15,
+              "top": 5,
+              "coins": 5
+            },
+            {
+              "type": "gap",
+              "width": 5,
+              "next_top": 4,
+              "coins": true
+            },
+            {
+              "type": "ground",
+              "length": 10,
+              "top": 4,
+              "coins": 3
+            },
+            {
+              "type": "coyote_challenge",
+              "gap_width": 5,
+              "runway": 7,
+              "landing": 5,
+              "rise": 0,
+              "checkpoint": true
+            },
+            {
+              "type": "ground",
+              "length": 12,
+              "top": 4,
+              "coins": 4
+            },
+            {
+              "type": "enemy_gauntlet",
+              "length": 14,
+              "kinds": [
+                "bat"
+              ],
+              "count": 1,
+              "coins": 3
+            },
+            {
+              "type": "end_area",
+              "length": 8
+            }
+          ],
+          "width": 166,
+          "height": 12
+        },
+        "check_beatable": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 2,
+      "name": "get_level",
+      "args": {
+        "id": "night_bats",
+        "version": 1
+      },
+      "ok": false,
+      "error": "That level link was not found. It may have been typed incorrectly."
+    },
+    {
+      "turn": 3,
+      "name": "save_level",
+      "args": {
+        "prompt": "night bats",
+        "author_label": "ai",
+        "level": {
+          "version": 1,
+          "name": "nightbats",
+          "theme": "hollow",
+          "width": 166,
+          "spawn": {
+            "col": 2,
+            "row": 5
+          },
+          "segments": [
+            {
+              "type": "ground",
+              "from": 0,
+              "to": 10,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 10,
+              "to": 25,
+              "top": 5
+            },
+            {
+              "type": "gap",
+              "from": 25,
+              "to": 30,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 30,
+              "to": 40,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 40,
+              "to": 48,
+              "top": 5
+            },
+            {
+              "type": "gap",
+              "from": 48,
+              "to": 53,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 53,
+              "to": 59,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 59,
+              "to": 71,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 71,
+              "to": 85,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 85,
+              "to": 100,
+              "top": 5
+            },
+            {
+              "type": "gap",
+              "from": 100,
+              "to": 105,
+              "top": 4
+            },
+            {
+              "type": "ground",
+              "from": 105,
+              "to": 115,
+              "top": 4
+            },
+            {
+              "type": "ground",
+              "from": 115,
+              "to": 122,
+              "top": 4
+            },
+            {
+              "type": "gap",
+              "from": 122,
+              "to": 127,
+              "top": 4
+            },
+            {
+              "type": "ground",
+              "from": 127,
+              "to": 132,
+              "top": 4
+            },
+            {
+              "type": "ground",
+              "from": 132,
+              "to": 144,
+              "top": 4
+            },
+            {
+              "type": "ground",
+              "from": 144,
+              "to": 158,
+              "top": 4
+            },
+            {
+              "type": "ground",
+              "from": 158,
+              "to": 166,
+              "top": 4
+            }
+          ],
+          "checkpoints": [
+            {
+              "col": 53,
+              "row": 4
+            },
+            {
+              "col": 127,
+              "row": 3
+            }
+          ],
+          "enemies": [
+            {
+              "kind": "bat",
+              "col": 75,
+              "row": 2,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 80,
+              "row": 3,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 85,
+              "row": 2,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 150,
+              "row": 2,
+              "range": 20
+            }
+          ],
+          "coins": [
+            {
+              "type": "coin",
+              "col": 12,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 14,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 16,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 18,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 20,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 32,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 34,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 36,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 42,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 44,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 46,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 48,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 60,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 62,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 64,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 66,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 68,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 72,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 76,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 81,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 86,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 90,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 92,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 94,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 96,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 98,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 107,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 109,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 111,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 117,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 119,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 121,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 123,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 125,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 133,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 135,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 137,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 139,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 141,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 147,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 149,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 151,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 153,
+              "row": 1
+            }
+          ],
+          "goal": {
+            "col": 163,
+            "row": 3
+          }
+        }
+      },
+      "ok": false,
+      "error": "This level did not pass validation, so it was not saved."
+    },
+    {
+      "turn": 4,
+      "name": "save_level",
+      "args": {
+        "prompt": "night bats",
+        "author_label": "ai",
+        "level": {
+          "version": 1,
+          "name": "nightbats",
+          "theme": "hollow",
+          "width": 166,
+          "spawn": {
+            "col": 2,
+            "row": 5
+          },
+          "segments": [
+            {
+              "type": "ground",
+              "from": 0,
+              "to": 25,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 30,
+              "to": 48,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 53,
+              "to": 100,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 105,
+              "to": 122,
+              "top": 4
+            },
+            {
+              "type": "ground",
+              "from": 127,
+              "to": 166,
+              "top": 4
+            }
+          ],
+          "checkpoints": [
+            {
+              "col": 53,
+              "row": 4
+            },
+            {
+              "col": 127,
+              "row": 3
+            }
+          ],
+          "enemies": [
+            {
+              "kind": "bat",
+              "col": 75,
+              "row": 2,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 80,
+              "row": 3,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 85,
+              "row": 2,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 150,
+              "row": 2,
+              "range": 20
+            }
+          ],
+          "coins": [
+            {
+              "type": "coin",
+              "col": 12,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 14,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 16,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 18,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 20,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 32,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 34,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 36,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 42,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 44,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 46,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 48,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 60,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 62,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 64,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 66,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 68,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 72,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 76,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 81,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 86,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 90,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 92,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 94,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 96,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 98,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 107,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 109,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 111,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 117,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 119,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 121,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 123,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 125,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 133,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 135,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 137,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 139,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 141,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 147,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 149,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 151,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 153,
+              "row": 1
+            }
+          ],
+          "goal": {
+            "col": 163,
+            "row": 3
+          }
+        }
+      },
+      "ok": false,
+      "error": "This level did not pass validation, so it was not saved."
+    },
+    {
+      "turn": 5,
+      "name": "save_level",
+      "args": {
+        "prompt": "night bats",
+        "author_label": "ai",
+        "level": {
+          "version": 1,
+          "name": "nightbats",
+          "theme": "hollow",
+          "width": 166,
+          "spawn": {
+            "col": 2,
+            "row": 4
+          },
+          "segments": [
+            {
+              "type": "ground",
+              "from": 0,
+              "to": 25,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 30,
+              "to": 48,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 53,
+              "to": 100,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 105,
+              "to": 122,
+              "top": 4
+            },
+            {
+              "type": "ground",
+              "from": 127,
+              "to": 166,
+              "top": 4
+            }
+          ],
+          "checkpoints": [
+            {
+              "col": 53,
+              "row": 4
+            },
+            {
+              "col": 127,
+              "row": 3
+            }
+          ],
+          "enemies": [
+            {
+              "kind": "bat",
+              "col": 75,
+              "row": 2,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 80,
+              "row": 3,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 85,
+              "row": 2,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 150,
+              "row": 2,
+              "range": 20
+            }
+          ],
+          "coins": [
+            {
+              "type": "coin",
+              "col": 12,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 14,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 16,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 18,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 20,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 32,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 34,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 36,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 42,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 44,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 46,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 48,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 60,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 62,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 64,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 66,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 68,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 72,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 76,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 81,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 86,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 90,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 92,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 94,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 96,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 98,
+              "row": 3
+            },
+            {
+              "type": "coin",
+              "col": 107,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 109,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 111,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 117,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 119,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 121,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 123,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 125,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 133,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 135,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 137,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 139,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 141,
+              "row": 2
+            },
+            {
+              "type": "coin",
+              "col": 147,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 149,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 151,
+              "row": 1
+            },
+            {
+              "type": "coin",
+              "col": 153,
+              "row": 1
+            }
+          ],
+          "goal": {
+            "col": 163,
+            "row": 3
+          }
+        }
+      },
+      "ok": true
+    }
+  ],
+  "artifact": {
+    "level": {
+      "version": 1,
+      "name": "nightbats",
+      "theme": "hollow",
+      "width": 166,
+      "spawn": {
+        "col": 2,
+        "row": 4
+      },
+      "segments": [
+        {
+          "type": "ground",
+          "from": 0,
+          "to": 25,
+          "top": 5
+        },
+        {
+          "type": "ground",
+          "from": 30,
+          "to": 48,
+          "top": 5
+        },
+        {
+          "type": "ground",
+          "from": 53,
+          "to": 100,
+          "top": 5
+        },
+        {
+          "type": "ground",
+          "from": 105,
+          "to": 122,
+          "top": 4
+        },
+        {
+          "type": "ground",
+          "from": 127,
+          "to": 166,
+          "top": 4
+        }
+      ],
+      "checkpoints": [
+        {
+          "col": 53,
+          "row": 4
+        },
+        {
+          "col": 127,
+          "row": 3
+        }
+      ],
+      "enemies": [
+        {
+          "kind": "bat",
+          "col": 75,
+          "row": 2,
+          "range": 20
+        },
+        {
+          "kind": "bat",
+          "col": 80,
+          "row": 3,
+          "range": 20
+        },
+        {
+          "kind": "bat",
+          "col": 85,
+          "row": 2,
+          "range": 20
+        },
+        {
+          "kind": "bat",
+          "col": 150,
+          "row": 2,
+          "range": 20
+        }
+      ],
+      "coins": [
+        {
+          "type": "coin",
+          "col": 12,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 14,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 16,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 18,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 20,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 32,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 34,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 36,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 42,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 44,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 46,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 48,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 60,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 62,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 64,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 66,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 68,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 72,
+          "row": 1
+        },
+        {
+          "type": "coin",
+          "col": 76,
+          "row": 1
+        },
+        {
+          "type": "coin",
+          "col": 81,
+          "row": 1
+        },
+        {
+          "type": "coin",
+          "col": 86,
+          "row": 1
+        },
+        {
+          "type": "coin",
+          "col": 90,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 92,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 94,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 96,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 98,
+          "row": 3
+        },
+        {
+          "type": "coin",
+          "col": 107,
+          "row": 2
+        },
+        {
+          "type": "coin",
+          "col": 109,
+          "row": 2
+        },
+        {
+          "type": "coin",
+          "col": 111,
+          "row": 2
+        },
+        {
+          "type": "coin",
+          "col": 117,
+          "row": 2
+        },
+        {
+          "type": "coin",
+          "col": 119,
+          "row": 2
+        },
+        {
+          "type": "coin",
+          "col": 121,
+          "row": 2
+        },
+        {
+          "type": "coin",
+          "col": 123,
+          "row": 2
+        },
+        {
+          "type": "coin",
+          "col": 125,
+          "row": 2
+        },
+        {
+          "type": "coin",
+          "col": 133,
+          "row": 2
+        },
+        {
+          "type": "coin",
+          "col": 135,
+          "row": 2
+        },
+        {
+          "type": "coin",
+          "col": 137,
+          "row": 2
+        },
+        {
+          "type": "coin",
+          "col": 139,
+          "row": 2
+        },
+        {
+          "type": "coin",
+          "col": 141,
+          "row": 2
+        },
+        {
+          "type": "coin",
+          "col": 147,
+          "row": 1
+        },
+        {
+          "type": "coin",
+          "col": 149,
+          "row": 1
+        },
+        {
+          "type": "coin",
+          "col": 151,
+          "row": 1
+        },
+        {
+          "type": "coin",
+          "col": 153,
+          "row": 1
+        }
+      ],
+      "goal": {
+        "col": 163,
+        "row": 3
+      }
+    },
+    "saved": true,
+    "prompt": "night bats"
+  }
+}

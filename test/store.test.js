@@ -78,3 +78,12 @@ test('update publishes a new version; wrong token is rejected', () => {
     assert.deepStrictEqual(store.listVersions(r.id).items.map((i) => i.version), [1, 2]);
   } finally { store.close(); }
 });
+
+test('an invalid level error names the first validator error', () => {
+  const { store } = open();
+  const lvl = sample(); lvl.goal.col = 500;
+  const r = store.evaluate(lvl, {});
+  assert.strictEqual(r.ok, false);
+  assert.match(r.error, /not saved: goal\.col must be <= 399/);
+  assert.ok(r.hint && r.errors.length);
+});

@@ -1,0 +1,74 @@
+{
+  "T2-B-2": {
+    "score": 3,
+    "reason": "Renamed and added one checkpoint as requested, but no 5-tile coyote gap appears before the finish, the new G is floating high with no supporting platforms, and the extension disrupts original pacing and fairness."
+  },
+  "T1-C-2": {
+    "score": 2,
+    "reason": "Fails key requirements (148 tiles wide, only 1 checkpoint) and lacks any pacing/variety beyond two flat gaps and three bats."
+  },
+  "T2-B-3": {
+    "score": 9,
+    "reason": "Fulfills brief exactly (renamed, +1 checkpoint, 5-tile gap added just before G with new C before it) while preserving original layout and improving flow with the coyote jump."
+  },
+  "T2-A-2": {
+    "score": 6,
+    "reason": "Name, checkpoint count, and same-id versioning are correct, but the added gap is only 4 tiles instead of the required 5-tile coyote jump, and the extension slightly harms pacing without improving variety or fairness."
+  },
+  "T1-B-3": {
+    "score": 7,
+    "reason": "Meets all specs (135-wide hollow, 5 bats, 2 checkpoints, 2 five-tile gaps) and is beatable, but the flat single-path layout has minimal variety or interesting pacing."
+  },
+  "T1-B-2": {
+    "score": 4,
+    "reason": "Meets specs (96-wide hollow, 3 bats, 2x5-tile gaps, 3 checkpoints) but is a flat empty corridor with no pacing, obstacles or variety."
+  },
+  "T1-C-3": {
+    "score": 4,
+    "reason": "Width 166 exceeds 80-140 limit, gaps and design are repetitive with minimal variety or pacing despite meeting bat/checkpoint counts and hollow theme."
+  },
+  "T1-A-1": {
+    "score": 8,
+    "reason": "Fulfills all specs (136-wide hollow theme, 5 bats, 3 checkpoints, 2 wide pits) and is beatable with fair platforming, though the long flat stretches and clustered bats give only moderate pacing and variety."
+  },
+  "T2-B-1": {
+    "score": 2,
+    "reason": "Renamed correctly and added extra checkpoints but introduced no 5-tile gap before the goal, over-added checkpoints, and altered the ending layout without preserving the original's structure or fulfilling the coyote challenge."
+  },
+  "T2-C-2": {
+    "score": 3,
+    "reason": "Renamed correctly and added checkpoints but introduced no 5-tile gap before the finish, added two extra checkpoints instead of one, and altered platform layout beyond the requested minimal edit."
+  },
+  "T1-B-1": {
+    "score": 8,
+    "reason": "Fulfills all specs (133-wide hollow, 5 bats, 3 checkpoints, 3 wide pits) and is beatable, though the long flat platform stretches limit variety and pacing."
+  },
+  "T1-A-2": {
+    "score": 8,
+    "reason": "Fulfills all specs (120-wide hollow, 5 bats, 2 five-tile gaps, 3 checkpoints) and is beatable, but level design is minimal with flat pacing and low variety."
+  },
+  "T2-A-1": {
+    "score": 9,
+    "reason": "Fulfills the brief exactly (renamed, +1 checkpoint, 5-tile gap added just before G) while preserving the original layout and adding fair pacing with the new challenge."
+  },
+  "T2-A-3": {
+    "score": 4,
+    "reason": "Renamed correctly and added checkpoints (though two instead of one), but lacks any clear 5-tile coyote gap before the goal and the edit overly extends/fills platforms rather than preserving original structure."
+  },
+  "T2-C-1": {
+    "score": 0,
+    "reason": "Submitted level is identical to the original with no name change, no added checkpoint, and no 5-tile coyote gap inserted before the goal."
+  },
+  "T2-C-3": {
+    "score": 0,
+    "reason": "The submitted level is identical to the original with no name change, no added checkpoint, and no 5-tile coyote gap inserted before the goal."
+  },
+  "T1-C-1": {
+    "score": 5,
+    "reason": "Fulfills bats, checkpoints, theme, and beatability but width 166 exceeds 140 limit and design is flat/repetitive with minimal gap variety."
+  },
+  "T1-A-3": {
+    "score": 7,
+    "reason": "Fulfills specs (hollow theme, 124-wide, 5 bats, 3 wide pits, 3 checkpoints) and is beatable, but flat pacing with minimal variety and mostly empty vertical space limits design quality."
+  }
+}

@@ -1,0 +1,1703 @@
+{
+  "cond": "C",
+  "task": "T1",
+  "rep": "3",
+  "model": "grok-4.20-0309-non-reasoning",
+  "turns": 11,
+  "usage": {
+    "prompt": 97001,
+    "completion": 3979
+  },
+  "error": null,
+  "final": "Saved night bats level to community.",
+  "opened": [],
+  "toolCalls": [
+    {
+      "turn": 0,
+      "name": "new_level",
+      "args": {
+        "name": "night_bats",
+        "theme": "hollow"
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "start_area",
+      "args": {
+        "length": 10,
+        "top": 5
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "ground",
+      "args": {
+        "length": 15,
+        "top": 5,
+        "coins": 5
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "gap",
+      "args": {
+        "width": 5,
+        "next_top": 5,
+        "coins": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "ground",
+      "args": {
+        "length": 15,
+        "top": 5,
+        "coins": 5
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "coyote_challenge",
+      "args": {
+        "gap_width": 5,
+        "runway": 8,
+        "landing": 8,
+        "rise": 0,
+        "checkpoint": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "ground",
+      "args": {
+        "length": 10,
+        "top": 5,
+        "coins": 3
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "floating_platforms",
+      "args": {
+        "count": 3,
+        "width": 3,
+        "gap": 2,
+        "row_delta": -1,
+        "base_row": 5,
+        "next_top": 3,
+        "coins": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "enemy_gauntlet",
+      "args": {
+        "kinds": [
+          "bat"
+        ],
+        "count": 3,
+        "coins": 6
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "coyote_challenge",
+      "args": {
+        "gap_width": 5,
+        "runway": 8,
+        "landing": 8,
+        "rise": 0,
+        "checkpoint": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "ground",
+      "args": {
+        "length": 15,
+        "top": 5,
+        "coins": 5
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "gap",
+      "args": {
+        "width": 3,
+        "next_top": 5,
+        "coins": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "ground",
+      "args": {
+        "length": 10,
+        "top": 5,
+        "coins": 3
+      },
+      "ok": true
+    },
+    {
+      "turn": 0,
+      "name": "end_area",
+      "args": {
+        "length": 10
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "validate_level",
+      "args": {
+        "level": {
+          "name": "night_bats",
+          "theme": "hollow",
+          "palette": {
+            "base": "hollow",
+            "sky": [
+              "#0a0a1f",
+              "#1a1a3f",
+              "#2a2a5f"
+            ],
+            "sun": "#4a2a7f",
+            "far": "#3a3a7f",
+            "mid": "#5a5a9f",
+            "grass": "#2a2a4f",
+            "grassHi": "#4a4a6f",
+            "dirt": "#1a1a2f",
+            "dirtDk": "#0a0a1f",
+            "stone": "#3a3a5f",
+            "clouds": false,
+            "stars": true
+          },
+          "components": [
+            {
+              "type": "start",
+              "length": 10,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "length": 15,
+              "top": 5,
+              "coins": 5
+            },
+            {
+              "type": "gap",
+              "width": 5,
+              "next_top": 5,
+              "coins": true
+            },
+            {
+              "type": "ground",
+              "length": 15,
+              "top": 5,
+              "coins": 5
+            },
+            {
+              "type": "coyote_challenge",
+              "gap_width": 5,
+              "runway": 8,
+              "landing": 8,
+              "rise": 0,
+              "checkpoint": true
+            },
+            {
+              "type": "ground",
+              "length": 10,
+              "top": 5,
+              "coins": 3
+            },
+            {
+              "type": "floating_platforms",
+              "count": 3,
+              "width": 3,
+              "gap": 2,
+              "row_delta": -1,
+              "base_row": 5,
+              "next_top": 3,
+              "coins": true
+            },
+            {
+              "type": "enemy_gauntlet",
+              "kinds": [
+                "bat"
+              ],
+              "count": 3,
+              "coins": 6
+            },
+            {
+              "type": "coyote_challenge",
+              "gap_width": 5,
+              "runway": 8,
+              "landing": 8,
+              "rise": 0,
+              "checkpoint": true
+            },
+            {
+              "type": "ground",
+              "length": 15,
+              "top": 5,
+              "coins": 5
+            },
+            {
+              "type": "gap",
+              "width": 3,
+              "next_top": 5,
+              "coins": true
+            },
+            {
+              "type": "ground",
+              "length": 10,
+              "top": 5,
+              "coins": 3
+            },
+            {
+              "type": "end",
+              "length": 10
+            }
+          ],
+          "width": 166
+        },
+        "check_beatable": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 2,
+      "name": "get_level",
+      "args": {
+        "id": "night_bats",
+        "version": 1
+      },
+      "ok": false,
+      "error": "That level link was not found. It may have been typed incorrectly."
+    },
+    {
+      "turn": 3,
+      "name": "set_meta",
+      "args": {
+        "name": "night_bats",
+        "theme": "hollow",
+        "palette": {
+          "base": "hollow",
+          "sky": [
+            "#0a0a1f",
+            "#1a1a3f",
+            "#2a2a5f"
+          ],
+          "sun": "#4a2a7f",
+          "far": "#3a3a7f",
+          "mid": "#5a5a9f",
+          "grass": "#2a2a4f",
+          "grassHi": "#4a4a6f",
+          "dirt": "#1a1a2f",
+          "dirtDk": "#0a0a1f",
+          "stone": "#3a3a5f",
+          "clouds": false,
+          "stars": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "turn": 4,
+      "name": "save_level",
+      "args": {
+        "prompt": "night bats",
+        "author_label": "AI",
+        "level": {
+          "name": "night_bats",
+          "theme": "hollow",
+          "palette": {
+            "base": "hollow",
+            "sky": [
+              "#0a0a1f",
+              "#1a1a3f",
+              "#2a2a5f"
+            ],
+            "sun": "#4a2a7f",
+            "far": "#3a3a7f",
+            "mid": "#5a5a9f",
+            "grass": "#2a2a4f",
+            "grassHi": "#4a4a6f",
+            "dirt": "#1a1a2f",
+            "dirtDk": "#0a0a1f",
+            "stone": "#3a3a5f",
+            "clouds": false,
+            "stars": true
+          },
+          "width": 166,
+          "components": [
+            {
+              "type": "start_area",
+              "length": 10,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "length": 15,
+              "top": 5,
+              "coins": 5
+            },
+            {
+              "type": "gap",
+              "width": 5,
+              "next_top": 5,
+              "coins": true
+            },
+            {
+              "type": "ground",
+              "length": 15,
+              "top": 5,
+              "coins": 5
+            },
+            {
+              "type": "coyote_challenge",
+              "gap_width": 5,
+              "runway": 8,
+              "landing": 8,
+              "rise": 0,
+              "checkpoint": true
+            },
+            {
+              "type": "ground",
+              "length": 10,
+              "top": 5,
+              "coins": 3
+            },
+            {
+              "type": "floating_platforms",
+              "count": 3,
+              "width": 3,
+              "gap": 2,
+              "row_delta": -1,
+              "base_row": 5,
+              "next_top": 3,
+              "coins": true
+            },
+            {
+              "type": "enemy_gauntlet",
+              "kinds": [
+                "bat"
+              ],
+              "count": 3,
+              "coins": 6
+            },
+            {
+              "type": "coyote_challenge",
+              "gap_width": 5,
+              "runway": 8,
+              "landing": 8,
+              "rise": 0,
+              "checkpoint": true
+            },
+            {
+              "type": "ground",
+              "length": 15,
+              "top": 5,
+              "coins": 5
+            },
+            {
+              "type": "gap",
+              "width": 3,
+              "next_top": 5,
+              "coins": true
+            },
+            {
+              "type": "ground",
+              "length": 10,
+              "top": 5,
+              "coins": 3
+            },
+            {
+              "type": "end_area",
+              "length": 10
+            }
+          ],
+          "enemies": [
+            {
+              "kind": "bat",
+              "col": 96,
+              "row": 1
+            },
+            {
+              "kind": "bat",
+              "col": 100,
+              "row": 1
+            },
+            {
+              "kind": "bat",
+              "col": 103,
+              "row": 1
+            }
+          ],
+          "checkpoints": [
+            {
+              "col": 60
+            },
+            {
+              "col": 120
+            }
+          ],
+          "spawn": {
+            "col": 2,
+            "row": 3
+          },
+          "goal": {
+            "col": 163,
+            "row": 3
+          }
+        }
+      },
+      "ok": false,
+      "error": "This level did not pass validation, so it was not saved."
+    },
+    {
+      "turn": 5,
+      "name": "save_level",
+      "args": {
+        "prompt": "night bats",
+        "author_label": "AI",
+        "level": {
+          "version": 1,
+          "name": "night_bats",
+          "width": 166,
+          "theme": "hollow",
+          "spawn": {
+            "col": 2,
+            "row": 3
+          },
+          "segments": [
+            {
+              "type": "ground",
+              "from": 0,
+              "to": 25,
+              "top": 5
+            },
+            {
+              "type": "gap",
+              "from": 25,
+              "to": 30,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 30,
+              "to": 45,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 45,
+              "to": 53,
+              "top": 5
+            },
+            {
+              "type": "gap",
+              "from": 53,
+              "to": 58,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 58,
+              "to": 66,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 66,
+              "to": 76,
+              "top": 5
+            },
+            {
+              "type": "platform",
+              "from": 76,
+              "to": 79,
+              "top": 4
+            },
+            {
+              "type": "platform",
+              "from": 81,
+              "to": 84,
+              "top": 3
+            },
+            {
+              "type": "platform",
+              "from": 86,
+              "to": 89,
+              "top": 2
+            },
+            {
+              "type": "ground",
+              "from": 93,
+              "to": 107,
+              "top": 3
+            },
+            {
+              "type": "ground",
+              "from": 107,
+              "to": 115,
+              "top": 3
+            },
+            {
+              "type": "gap",
+              "from": 115,
+              "to": 120,
+              "top": 3
+            },
+            {
+              "type": "ground",
+              "from": 120,
+              "to": 128,
+              "top": 3
+            },
+            {
+              "type": "ground",
+              "from": 128,
+              "to": 143,
+              "top": 5
+            },
+            {
+              "type": "gap",
+              "from": 143,
+              "to": 146,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 146,
+              "to": 156,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 156,
+              "to": 166,
+              "top": 5
+            }
+          ],
+          "coins": [
+            {
+              "type": "line",
+              "col": 12,
+              "row": 4,
+              "count": 5
+            },
+            {
+              "type": "line",
+              "col": 27,
+              "row": 4,
+              "count": 3
+            },
+            {
+              "type": "line",
+              "col": 32,
+              "row": 4,
+              "count": 5
+            },
+            {
+              "type": "line",
+              "col": 68,
+              "row": 4,
+              "count": 3
+            },
+            {
+              "type": "line",
+              "col": 77,
+              "row": 3,
+              "count": 2
+            },
+            {
+              "type": "line",
+              "col": 82,
+              "row": 2,
+              "count": 2
+            },
+            {
+              "type": "line",
+              "col": 87,
+              "row": 1,
+              "count": 2
+            },
+            {
+              "type": "line",
+              "col": 94,
+              "row": 2,
+              "count": 6
+            },
+            {
+              "type": "line",
+              "col": 130,
+              "row": 4,
+              "count": 5
+            },
+            {
+              "type": "line",
+              "col": 148,
+              "row": 4,
+              "count": 3
+            }
+          ],
+          "checkpoints": [
+            {
+              "col": 60,
+              "row": 4
+            },
+            {
+              "col": 120,
+              "row": 2
+            }
+          ],
+          "goal": {
+            "col": 163,
+            "row": 3
+          },
+          "enemies": [
+            {
+              "kind": "bat",
+              "col": 96,
+              "row": 1,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 100,
+              "row": 1,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 103,
+              "row": 1,
+              "range": 20
+            }
+          ]
+        }
+      },
+      "ok": false,
+      "error": "This level did not pass validation, so it was not saved."
+    },
+    {
+      "turn": 6,
+      "name": "get_level",
+      "args": {
+        "id": "night_bats",
+        "version": 1
+      },
+      "ok": false,
+      "error": "That level link was not found. It may have been typed incorrectly."
+    },
+    {
+      "turn": 7,
+      "name": "validate_level",
+      "args": {
+        "level": {
+          "version": 1,
+          "name": "night_bats",
+          "width": 166,
+          "theme": "hollow",
+          "spawn": {
+            "col": 2,
+            "row": 3
+          },
+          "segments": [
+            {
+              "type": "ground",
+              "from": 0,
+              "to": 25,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 30,
+              "to": 45,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 45,
+              "to": 53,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 58,
+              "to": 66,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 66,
+              "to": 76,
+              "top": 5
+            },
+            {
+              "type": "platform",
+              "from": 76,
+              "to": 79,
+              "row": 4
+            },
+            {
+              "type": "platform",
+              "from": 81,
+              "to": 84,
+              "row": 3
+            },
+            {
+              "type": "platform",
+              "from": 86,
+              "to": 89,
+              "row": 2
+            },
+            {
+              "type": "ground",
+              "from": 93,
+              "to": 107,
+              "top": 3
+            },
+            {
+              "type": "ground",
+              "from": 107,
+              "to": 115,
+              "top": 3
+            },
+            {
+              "type": "ground",
+              "from": 120,
+              "to": 128,
+              "top": 3
+            },
+            {
+              "type": "ground",
+              "from": 128,
+              "to": 143,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 146,
+              "to": 156,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 156,
+              "to": 166,
+              "top": 5
+            }
+          ],
+          "coins": [
+            {
+              "type": "line",
+              "col": 12,
+              "row": 4,
+              "count": 5
+            },
+            {
+              "type": "line",
+              "col": 27,
+              "row": 4,
+              "count": 3
+            },
+            {
+              "type": "line",
+              "col": 32,
+              "row": 4,
+              "count": 5
+            },
+            {
+              "type": "line",
+              "col": 68,
+              "row": 4,
+              "count": 3
+            },
+            {
+              "type": "line",
+              "col": 77,
+              "row": 3,
+              "count": 2
+            },
+            {
+              "type": "line",
+              "col": 82,
+              "row": 2,
+              "count": 2
+            },
+            {
+              "type": "line",
+              "col": 87,
+              "row": 1,
+              "count": 2
+            },
+            {
+              "type": "line",
+              "col": 94,
+              "row": 2,
+              "count": 6
+            },
+            {
+              "type": "line",
+              "col": 130,
+              "row": 4,
+              "count": 5
+            },
+            {
+              "type": "line",
+              "col": 148,
+              "row": 4,
+              "count": 3
+            }
+          ],
+          "checkpoints": [
+            {
+              "col": 60,
+              "row": 4
+            },
+            {
+              "col": 120,
+              "row": 2
+            }
+          ],
+          "goal": {
+            "col": 163,
+            "row": 3
+          },
+          "enemies": [
+            {
+              "kind": "bat",
+              "col": 96,
+              "row": 1,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 100,
+              "row": 1,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 103,
+              "row": 1,
+              "range": 20
+            }
+          ]
+        },
+        "check_beatable": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 8,
+      "name": "validate_level",
+      "args": {
+        "level": {
+          "version": 1,
+          "name": "nightbats",
+          "width": 166,
+          "theme": "hollow",
+          "spawn": {
+            "col": 2,
+            "row": 3
+          },
+          "segments": [
+            {
+              "type": "ground",
+              "from": 0,
+              "to": 25,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 30,
+              "to": 45,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 45,
+              "to": 53,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 58,
+              "to": 66,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 66,
+              "to": 76,
+              "top": 5
+            },
+            {
+              "type": "platform",
+              "from": 76,
+              "to": 79,
+              "row": 4
+            },
+            {
+              "type": "platform",
+              "from": 81,
+              "to": 84,
+              "row": 3
+            },
+            {
+              "type": "platform",
+              "from": 86,
+              "to": 89,
+              "row": 2
+            },
+            {
+              "type": "ground",
+              "from": 93,
+              "to": 107,
+              "top": 3
+            },
+            {
+              "type": "ground",
+              "from": 107,
+              "to": 115,
+              "top": 3
+            },
+            {
+              "type": "ground",
+              "from": 120,
+              "to": 128,
+              "top": 3
+            },
+            {
+              "type": "ground",
+              "from": 128,
+              "to": 143,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 146,
+              "to": 156,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 156,
+              "to": 166,
+              "top": 5
+            }
+          ],
+          "coins": [
+            {
+              "type": "line",
+              "col": 12,
+              "row": 4,
+              "count": 5
+            },
+            {
+              "type": "line",
+              "col": 27,
+              "row": 4,
+              "count": 3
+            },
+            {
+              "type": "line",
+              "col": 32,
+              "row": 4,
+              "count": 5
+            },
+            {
+              "type": "line",
+              "col": 68,
+              "row": 4,
+              "count": 3
+            },
+            {
+              "type": "line",
+              "col": 77,
+              "row": 3,
+              "count": 2
+            },
+            {
+              "type": "line",
+              "col": 82,
+              "row": 2,
+              "count": 2
+            },
+            {
+              "type": "line",
+              "col": 87,
+              "row": 1,
+              "count": 2
+            },
+            {
+              "type": "line",
+              "col": 94,
+              "row": 2,
+              "count": 6
+            },
+            {
+              "type": "line",
+              "col": 130,
+              "row": 4,
+              "count": 5
+            },
+            {
+              "type": "line",
+              "col": 148,
+              "row": 4,
+              "count": 3
+            }
+          ],
+          "checkpoints": [
+            {
+              "col": 60,
+              "row": 4
+            },
+            {
+              "col": 120,
+              "row": 2
+            }
+          ],
+          "goal": {
+            "col": 163,
+            "row": 3
+          },
+          "enemies": [
+            {
+              "kind": "bat",
+              "col": 96,
+              "row": 1,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 100,
+              "row": 1,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 103,
+              "row": 1,
+              "range": 20
+            }
+          ]
+        },
+        "check_beatable": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 9,
+      "name": "validate_level",
+      "args": {
+        "level": {
+          "version": 1,
+          "name": "nightbats",
+          "width": 166,
+          "theme": "hollow",
+          "spawn": {
+            "col": 2,
+            "row": 4
+          },
+          "segments": [
+            {
+              "type": "ground",
+              "from": 0,
+              "to": 25,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 30,
+              "to": 45,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 45,
+              "to": 53,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 58,
+              "to": 66,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 66,
+              "to": 76,
+              "top": 5
+            },
+            {
+              "type": "platform",
+              "from": 76,
+              "to": 79,
+              "row": 4
+            },
+            {
+              "type": "platform",
+              "from": 81,
+              "to": 84,
+              "row": 3
+            },
+            {
+              "type": "platform",
+              "from": 86,
+              "to": 89,
+              "row": 2
+            },
+            {
+              "type": "ground",
+              "from": 93,
+              "to": 107,
+              "top": 3
+            },
+            {
+              "type": "ground",
+              "from": 107,
+              "to": 115,
+              "top": 3
+            },
+            {
+              "type": "ground",
+              "from": 120,
+              "to": 128,
+              "top": 3
+            },
+            {
+              "type": "ground",
+              "from": 128,
+              "to": 143,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 146,
+              "to": 156,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 156,
+              "to": 166,
+              "top": 5
+            }
+          ],
+          "coins": [
+            {
+              "type": "line",
+              "col": 12,
+              "row": 4,
+              "count": 5
+            },
+            {
+              "type": "line",
+              "col": 27,
+              "row": 4,
+              "count": 3
+            },
+            {
+              "type": "line",
+              "col": 32,
+              "row": 4,
+              "count": 5
+            },
+            {
+              "type": "line",
+              "col": 68,
+              "row": 4,
+              "count": 3
+            },
+            {
+              "type": "line",
+              "col": 77,
+              "row": 3,
+              "count": 2
+            },
+            {
+              "type": "line",
+              "col": 82,
+              "row": 2,
+              "count": 2
+            },
+            {
+              "type": "line",
+              "col": 87,
+              "row": 1,
+              "count": 2
+            },
+            {
+              "type": "line",
+              "col": 94,
+              "row": 2,
+              "count": 6
+            },
+            {
+              "type": "line",
+              "col": 130,
+              "row": 4,
+              "count": 5
+            },
+            {
+              "type": "line",
+              "col": 148,
+              "row": 4,
+              "count": 3
+            }
+          ],
+          "checkpoints": [
+            {
+              "col": 60,
+              "row": 4
+            },
+            {
+              "col": 120,
+              "row": 2
+            }
+          ],
+          "goal": {
+            "col": 163,
+            "row": 4
+          },
+          "enemies": [
+            {
+              "kind": "bat",
+              "col": 96,
+              "row": 1,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 100,
+              "row": 1,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 103,
+              "row": 1,
+              "range": 20
+            }
+          ]
+        },
+        "check_beatable": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 10,
+      "name": "save_level",
+      "args": {
+        "prompt": "night bats",
+        "author_label": "AI",
+        "level": {
+          "version": 1,
+          "name": "nightbats",
+          "width": 166,
+          "theme": "hollow",
+          "spawn": {
+            "col": 2,
+            "row": 4
+          },
+          "segments": [
+            {
+              "type": "ground",
+              "from": 0,
+              "to": 25,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 30,
+              "to": 45,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 45,
+              "to": 53,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 58,
+              "to": 66,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 66,
+              "to": 76,
+              "top": 5
+            },
+            {
+              "type": "platform",
+              "from": 76,
+              "to": 79,
+              "row": 4
+            },
+            {
+              "type": "platform",
+              "from": 81,
+              "to": 84,
+              "row": 3
+            },
+            {
+              "type": "platform",
+              "from": 86,
+              "to": 89,
+              "row": 2
+            },
+            {
+              "type": "ground",
+              "from": 93,
+              "to": 107,
+              "top": 3
+            },
+            {
+              "type": "ground",
+              "from": 107,
+              "to": 115,
+              "top": 3
+            },
+            {
+              "type": "ground",
+              "from": 120,
+              "to": 128,
+              "top": 3
+            },
+            {
+              "type": "ground",
+              "from": 128,
+              "to": 143,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 146,
+              "to": 156,
+              "top": 5
+            },
+            {
+              "type": "ground",
+              "from": 156,
+              "to": 166,
+              "top": 5
+            }
+          ],
+          "coins": [
+            {
+              "type": "line",
+              "col": 12,
+              "row": 4,
+              "count": 5
+            },
+            {
+              "type": "line",
+              "col": 27,
+              "row": 4,
+              "count": 3
+            },
+            {
+              "type": "line",
+              "col": 32,
+              "row": 4,
+              "count": 5
+            },
+            {
+              "type": "line",
+              "col": 68,
+              "row": 4,
+              "count": 3
+            },
+            {
+              "type": "line",
+              "col": 77,
+              "row": 3,
+              "count": 2
+            },
+            {
+              "type": "line",
+              "col": 82,
+              "row": 2,
+              "count": 2
+            },
+            {
+              "type": "line",
+              "col": 87,
+              "row": 1,
+              "count": 2
+            },
+            {
+              "type": "line",
+              "col": 94,
+              "row": 2,
+              "count": 6
+            },
+            {
+              "type": "line",
+              "col": 130,
+              "row": 4,
+              "count": 5
+            },
+            {
+              "type": "line",
+              "col": 148,
+              "row": 4,
+              "count": 3
+            }
+          ],
+          "checkpoints": [
+            {
+              "col": 60,
+              "row": 4
+            },
+            {
+              "col": 120,
+              "row": 2
+            }
+          ],
+          "goal": {
+            "col": 163,
+            "row": 4
+          },
+          "enemies": [
+            {
+              "kind": "bat",
+              "col": 96,
+              "row": 1,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 100,
+              "row": 1,
+              "range": 20
+            },
+            {
+              "kind": "bat",
+              "col": 103,
+              "row": 1,
+              "range": 20
+            }
+          ]
+        }
+      },
+      "ok": true
+    }
+  ],
+  "artifact": {
+    "level": {
+      "version": 1,
+      "name": "nightbats",
+      "width": 166,
+      "theme": "hollow",
+      "spawn": {
+        "col": 2,
+        "row": 4
+      },
+      "segments": [
+        {
+          "type": "ground",
+          "from": 0,
+          "to": 25,
+          "top": 5
+        },
+        {
+          "type": "ground",
+          "from": 30,
+          "to": 45,
+          "top": 5
+        },
+        {
+          "type": "ground",
+          "from": 45,
+          "to": 53,
+          "top": 5
+        },
+        {
+          "type": "ground",
+          "from": 58,
+          "to": 66,
+          "top": 5
+        },
+        {
+          "type": "ground",
+          "from": 66,
+          "to": 76,
+          "top": 5
+        },
+        {
+          "type": "platform",
+          "from": 76,
+          "to": 79,
+          "row": 4
+        },
+        {
+          "type": "platform",
+          "from": 81,
+          "to": 84,
+          "row": 3
+        },
+        {
+          "type": "platform",
+          "from": 86,
+          "to": 89,
+          "row": 2
+        },
+        {
+          "type": "ground",
+          "from": 93,
+          "to": 107,
+          "top": 3
+        },
+        {
+          "type": "ground",
+          "from": 107,
+          "to": 115,
+          "top": 3
+        },
+        {
+          "type": "ground",
+          "from": 120,
+          "to": 128,
+          "top": 3
+        },
+        {
+          "type": "ground",
+          "from": 128,
+          "to": 143,
+          "top": 5
+        },
+        {
+          "type": "ground",
+          "from": 146,
+          "to": 156,
+          "top": 5
+        },
+        {
+          "type": "ground",
+          "from": 156,
+          "to": 166,
+          "top": 5
+        }
+      ],
+      "coins": [
+        {
+          "type": "line",
+          "col": 12,
+          "row": 4,
+          "count": 5
+        },
+        {
+          "type": "line",
+          "col": 27,
+          "row": 4,
+          "count": 3
+        },
+        {
+          "type": "line",
+          "col": 32,
+          "row": 4,
+          "count": 5
+        },
+        {
+          "type": "line",
+          "col": 68,
+          "row": 4,
+          "count": 3
+        },
+        {
+          "type": "line",
+          "col": 77,
+          "row": 3,
+          "count": 2
+        },
+        {
+          "type": "line",
+          "col": 82,
+          "row": 2,
+          "count": 2
+        },
+        {
+          "type": "line",
+          "col": 87,
+          "row": 1,
+          "count": 2
+        },
+        {
+          "type": "line",
+          "col": 94,
+          "row": 2,
+          "count": 6
+        },
+        {
+          "type": "line",
+          "col": 130,
+          "row": 4,
+          "count": 5
+        },
+        {
+          "type": "line",
+          "col": 148,
+          "row": 4,
+          "count": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "col": 60,
+          "row": 4
+        },
+        {
+          "col": 120,
+          "row": 2
+        }
+      ],
+      "goal": {
+        "col": 163,
+        "row": 4
+      },
+      "enemies": [
+        {
+          "kind": "bat",
+          "col": 96,
+          "row": 1,
+          "range": 20
+        },
+        {
+          "kind": "bat",
+          "col": 100,
+          "row": 1,
+          "range": 20
+        },
+        {
+          "kind": "bat",
+          "col": 103,
+          "row": 1,
+          "range": 20
+        }
+      ]
+    },
+    "saved": true,
+    "prompt": "night bats"
+  }
+}

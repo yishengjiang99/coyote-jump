@@ -1,0 +1,450 @@
+{
+  "medians": {
+    "A": 9.5,
+    "B": 9.100000000000001,
+    "C": 5.8500000000000005
+  },
+  "perTask": {
+    "T1": {
+      "A": 9.6,
+      "B": 9.4,
+      "C": 8.3
+    },
+    "T2": {
+      "A": 8.2,
+      "B": 7.6,
+      "C": 2
+    }
+  },
+  "decisions": {
+    "l_docs": "delete",
+    "l_desc": "keep",
+    "docs_hurt": false,
+    "desc_hurt": false
+  },
+  "recurring_errors": [
+    [
+      "This level did not pass validation, so it was not saved.",
+      8
+    ],
+    [
+      "The level is already finished (end_area was called).",
+      4
+    ],
+    [
+      "back=N is outside the last ground piece (N wide).",
+      4
+    ],
+    [
+      "That level link was not found. It may have been typed incorrectly.",
+      3
+    ]
+  ],
+  "rows": [
+    {
+      "run": "T1-A-1",
+      "cond": "A",
+      "task": "T1",
+      "probes": {
+        "valid": 3,
+        "theme": 1,
+        "bats": 1,
+        "gaps": 1,
+        "checkpoints": 0.5,
+        "width": 0.5,
+        "saved": 1
+      },
+      "probe": 8,
+      "judge": 8,
+      "total": 9.6,
+      "turns": 8,
+      "calls": 16,
+      "tool_errors": 0,
+      "tokens": 74288,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T1-A-2",
+      "cond": "A",
+      "task": "T1",
+      "probes": {
+        "valid": 3,
+        "theme": 1,
+        "bats": 1,
+        "gaps": 1,
+        "checkpoints": 0.5,
+        "width": 0.5,
+        "saved": 1
+      },
+      "probe": 8,
+      "judge": 8,
+      "total": 9.6,
+      "turns": 4,
+      "calls": 15,
+      "tool_errors": 0,
+      "tokens": 41819,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T1-A-3",
+      "cond": "A",
+      "task": "T1",
+      "probes": {
+        "valid": 3,
+        "theme": 1,
+        "bats": 1,
+        "gaps": 1,
+        "checkpoints": 0.5,
+        "width": 0.5,
+        "saved": 1
+      },
+      "probe": 8,
+      "judge": 7,
+      "total": 9.4,
+      "turns": 8,
+      "calls": 17,
+      "tool_errors": 0,
+      "tokens": 75109,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T1-B-1",
+      "cond": "B",
+      "task": "T1",
+      "probes": {
+        "valid": 3,
+        "theme": 1,
+        "bats": 1,
+        "gaps": 1,
+        "checkpoints": 0.5,
+        "width": 0.5,
+        "saved": 1
+      },
+      "probe": 8,
+      "judge": 8,
+      "total": 9.6,
+      "turns": 4,
+      "calls": 14,
+      "tool_errors": 0,
+      "tokens": 40910,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T1-B-2",
+      "cond": "B",
+      "task": "T1",
+      "probes": {
+        "valid": 3,
+        "theme": 1,
+        "bats": 1,
+        "gaps": 1,
+        "checkpoints": 0.5,
+        "width": 0.5,
+        "saved": 1
+      },
+      "probe": 8,
+      "judge": 4,
+      "total": 8.8,
+      "turns": 14,
+      "calls": 32,
+      "tool_errors": 8,
+      "tokens": 168443,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T1-B-3",
+      "cond": "B",
+      "task": "T1",
+      "probes": {
+        "valid": 3,
+        "theme": 1,
+        "bats": 1,
+        "gaps": 1,
+        "checkpoints": 0.5,
+        "width": 0.5,
+        "saved": 1
+      },
+      "probe": 8,
+      "judge": 7,
+      "total": 9.4,
+      "turns": 6,
+      "calls": 23,
+      "tool_errors": 0,
+      "tokens": 58594,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T1-C-1",
+      "cond": "C",
+      "task": "T1",
+      "probes": {
+        "valid": 3,
+        "theme": 1,
+        "bats": 1,
+        "gaps": 1,
+        "checkpoints": 0.5,
+        "width": 0,
+        "saved": 1
+      },
+      "probe": 7.5,
+      "judge": 5,
+      "total": 8.5,
+      "turns": 6,
+      "calls": 20,
+      "tool_errors": 3,
+      "tokens": 49667,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T1-C-2",
+      "cond": "C",
+      "task": "T1",
+      "probes": {
+        "valid": 0,
+        "theme": 1,
+        "bats": 1,
+        "gaps": 1,
+        "checkpoints": 0,
+        "width": 0,
+        "saved": 0
+      },
+      "probe": 3,
+      "judge": 2,
+      "total": 3.4,
+      "turns": 30,
+      "calls": 49,
+      "tool_errors": 19,
+      "tokens": 355825,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T1-C-3",
+      "cond": "C",
+      "task": "T1",
+      "probes": {
+        "valid": 3,
+        "theme": 1,
+        "bats": 1,
+        "gaps": 1,
+        "checkpoints": 0.5,
+        "width": 0,
+        "saved": 1
+      },
+      "probe": 7.5,
+      "judge": 4,
+      "total": 8.3,
+      "turns": 11,
+      "calls": 24,
+      "tool_errors": 4,
+      "tokens": 100980,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T2-A-1",
+      "cond": "A",
+      "task": "T2",
+      "probes": {
+        "new_version": 3,
+        "name": 1,
+        "checkpoints": 1,
+        "gaps": 1,
+        "preserved": 1,
+        "no_new_level": 1
+      },
+      "probe": 8,
+      "judge": 9,
+      "total": 9.8,
+      "turns": 3,
+      "calls": 5,
+      "tool_errors": 0,
+      "tokens": 43483,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T2-A-2",
+      "cond": "A",
+      "task": "T2",
+      "probes": {
+        "new_version": 3,
+        "name": 1,
+        "checkpoints": 1,
+        "gaps": 0,
+        "preserved": 1,
+        "no_new_level": 1
+      },
+      "probe": 7,
+      "judge": 6,
+      "total": 8.2,
+      "turns": 5,
+      "calls": 6,
+      "tool_errors": 0,
+      "tokens": 67339,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T2-A-3",
+      "cond": "A",
+      "task": "T2",
+      "probes": {
+        "new_version": 3,
+        "name": 1,
+        "checkpoints": 1,
+        "gaps": 0,
+        "preserved": 1,
+        "no_new_level": 1
+      },
+      "probe": 7,
+      "judge": 4,
+      "total": 7.8,
+      "turns": 18,
+      "calls": 22,
+      "tool_errors": 3,
+      "tokens": 385130,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T2-B-1",
+      "cond": "B",
+      "task": "T2",
+      "probes": {
+        "new_version": 3,
+        "name": 1,
+        "checkpoints": 1,
+        "gaps": 0,
+        "preserved": 1,
+        "no_new_level": 1
+      },
+      "probe": 7,
+      "judge": 2,
+      "total": 7.4,
+      "turns": 11,
+      "calls": 13,
+      "tool_errors": 1,
+      "tokens": 194145,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T2-B-2",
+      "cond": "B",
+      "task": "T2",
+      "probes": {
+        "new_version": 3,
+        "name": 1,
+        "checkpoints": 1,
+        "gaps": 0,
+        "preserved": 1,
+        "no_new_level": 1
+      },
+      "probe": 7,
+      "judge": 3,
+      "total": 7.6,
+      "turns": 20,
+      "calls": 21,
+      "tool_errors": 1,
+      "tokens": 457471,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T2-B-3",
+      "cond": "B",
+      "task": "T2",
+      "probes": {
+        "new_version": 3,
+        "name": 1,
+        "checkpoints": 1,
+        "gaps": 1,
+        "preserved": 1,
+        "no_new_level": 1
+      },
+      "probe": 8,
+      "judge": 9,
+      "total": 9.8,
+      "turns": 5,
+      "calls": 7,
+      "tool_errors": 1,
+      "tokens": 70609,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T2-C-1",
+      "cond": "C",
+      "task": "T2",
+      "probes": {
+        "new_version": 0,
+        "name": 0,
+        "checkpoints": 0,
+        "gaps": 0,
+        "preserved": 1,
+        "no_new_level": 1
+      },
+      "probe": 2,
+      "judge": 0,
+      "total": 2,
+      "turns": 30,
+      "calls": 43,
+      "tool_errors": 13,
+      "tokens": 739544,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T2-C-2",
+      "cond": "C",
+      "task": "T2",
+      "probes": {
+        "new_version": 3,
+        "name": 1,
+        "checkpoints": 1,
+        "gaps": 1,
+        "preserved": 1,
+        "no_new_level": 1
+      },
+      "probe": 8,
+      "judge": 3,
+      "total": 8.6,
+      "turns": 2,
+      "calls": 5,
+      "tool_errors": 0,
+      "tokens": 25251,
+      "opened": [],
+      "error": null
+    },
+    {
+      "run": "T2-C-3",
+      "cond": "C",
+      "task": "T2",
+      "probes": {
+        "new_version": 0,
+        "name": 0,
+        "checkpoints": 0,
+        "gaps": 0,
+        "preserved": 1,
+        "no_new_level": 1
+      },
+      "probe": 2,
+      "judge": 0,
+      "total": 2,
+      "turns": 30,
+      "calls": 49,
+      "tool_errors": 23,
+      "tokens": 573506,
+      "opened": [],
+      "error": null
+    }
+  ]
+}

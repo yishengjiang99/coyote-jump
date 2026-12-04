@@ -1,0 +1,359 @@
+{
+  "cond": "A",
+  "task": "T1",
+  "rep": "2",
+  "model": "grok-4.20-0309-non-reasoning",
+  "turns": 4,
+  "usage": {
+    "prompt": 41551,
+    "completion": 268
+  },
+  "error": null,
+  "final": "Saved as 32jod4yn with 'night bats'.",
+  "opened": [],
+  "toolCalls": [
+    {
+      "turn": 0,
+      "name": "new_level",
+      "args": {
+        "name": "Night Bats",
+        "theme": "hollow"
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "start_area",
+      "args": {
+        "length": 8,
+        "top": 9
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "coyote_challenge",
+      "args": {
+        "gap_width": 5,
+        "runway": 6,
+        "landing": 6,
+        "rise": 0,
+        "checkpoint": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "ground",
+      "args": {
+        "length": 10,
+        "top": 9,
+        "coins": 4
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "enemy_gauntlet",
+      "args": {
+        "kinds": [
+          "bat",
+          "bat"
+        ],
+        "length": 12,
+        "count": 3
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "coin_trail",
+      "args": {
+        "count": 6,
+        "shape": "arc",
+        "height": 3
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "coyote_challenge",
+      "args": {
+        "gap_width": 5,
+        "runway": 6,
+        "landing": 6,
+        "rise": 0,
+        "checkpoint": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "ground",
+      "args": {
+        "length": 12,
+        "top": 9,
+        "coins": 5
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "enemy_gauntlet",
+      "args": {
+        "kinds": [
+          "bat"
+        ],
+        "length": 14,
+        "count": 2
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "spike_hop",
+      "args": {
+        "length": 12,
+        "spike_width": 2
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "checkpoint",
+      "args": {
+        "back": 2
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "ground",
+      "args": {
+        "length": 10,
+        "top": 9,
+        "coins": 4
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "end_area",
+      "args": {
+        "length": 8
+      },
+      "ok": true
+    },
+    {
+      "turn": 2,
+      "name": "validate_level",
+      "args": {},
+      "ok": true
+    },
+    {
+      "turn": 3,
+      "name": "save_level",
+      "args": {
+        "prompt": "night bats"
+      },
+      "ok": true
+    }
+  ],
+  "artifact": {
+    "level": {
+      "version": 1,
+      "name": "Night Bats",
+      "width": 120,
+      "theme": "hollow",
+      "spawn": {
+        "col": 2,
+        "row": 8
+      },
+      "segments": [
+        {
+          "type": "ground",
+          "from": 0,
+          "to": 8,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 8,
+          "to": 14,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 19,
+          "to": 25,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 25,
+          "to": 35,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 35,
+          "to": 47,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 47,
+          "to": 53,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 58,
+          "to": 64,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 64,
+          "to": 76,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 76,
+          "to": 90,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 90,
+          "to": 102,
+          "top": 9
+        },
+        {
+          "type": "spikes",
+          "from": 95,
+          "to": 97,
+          "row": 8
+        },
+        {
+          "type": "ground",
+          "from": 102,
+          "to": 112,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 112,
+          "to": 120,
+          "top": 9
+        }
+      ],
+      "coins": [
+        {
+          "type": "arc",
+          "from": 14,
+          "to": 18,
+          "row": 8,
+          "height": 3
+        },
+        {
+          "type": "line",
+          "col": 28,
+          "row": 7,
+          "count": 4
+        },
+        {
+          "type": "arc",
+          "from": 38,
+          "to": 43,
+          "row": 8,
+          "height": 3
+        },
+        {
+          "type": "arc",
+          "from": 53,
+          "to": 57,
+          "row": 8,
+          "height": 3
+        },
+        {
+          "type": "line",
+          "col": 67,
+          "row": 7,
+          "count": 5
+        },
+        {
+          "type": "arc",
+          "from": 94,
+          "to": 97,
+          "row": 8,
+          "height": 3
+        },
+        {
+          "type": "line",
+          "col": 105,
+          "row": 7,
+          "count": 4
+        }
+      ],
+      "checkpoints": [
+        {
+          "col": 9,
+          "row": 8
+        },
+        {
+          "col": 48,
+          "row": 8
+        },
+        {
+          "col": 99,
+          "row": 8
+        }
+      ],
+      "goal": {
+        "col": 117,
+        "row": 8
+      },
+      "enemies": [
+        {
+          "kind": "bat",
+          "col": 38,
+          "row": 5,
+          "range": 36,
+          "amp": 10
+        },
+        {
+          "kind": "bat",
+          "col": 41,
+          "row": 5,
+          "range": 36,
+          "amp": 10
+        },
+        {
+          "kind": "bat",
+          "col": 43,
+          "row": 5,
+          "range": 36,
+          "amp": 10
+        },
+        {
+          "kind": "bat",
+          "col": 79,
+          "row": 5,
+          "range": 36,
+          "amp": 10
+        },
+        {
+          "kind": "bat",
+          "col": 86,
+          "row": 5,
+          "range": 36,
+          "amp": 10
+        }
+      ]
+    },
+    "saved": true,
+    "prompt": "night bats"
+  }
+}

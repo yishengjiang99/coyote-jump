@@ -32,6 +32,9 @@ const GUIDELINES = () => {
   ];
 };
 
+// Shown when a building tool is called after end_area (a recurring agent mistake in eval/results).
+const finishedHint = (name) => `To add it before the goal, call insert_component {type:"${name}", params:{...}} if you have that tool; otherwise call undo to reopen the end, add it, then end_area again.`;
+
 const COMPONENT_NAMES = ['start_area', 'ground', 'gap', 'stairs', 'floating_platforms', 'enemy_gauntlet', 'coyote_challenge', 'spike_hop', 'checkpoint', 'coin_trail', 'end_area'];
 
 class Builder {
@@ -41,7 +44,7 @@ class Builder {
   }
   clone() { const b = new Builder(); Object.assign(b, JSON.parse(JSON.stringify({ spec: this.spec, x: this.x, top: this.top, last: this.last, ended: this.ended, started: this.started }))); return b; }
   state() { return { cursor_col: this.x, ground_top: this.top, standing_on_ground: !!this.last, started: this.started, ended: this.ended }; }
-  ensureOpen() { if (this.ended) fail('The level is already finished (end_area was called).', 'Call undo, or new_level to start over.'); }
+  ensureOpen() { if (this.ended) { const e = new ToolError('The level is already finished (end_area was called).'); e.finished = true; throw e; } }
   ensureStarted() { if (!this.started) fail('No start area yet.', 'Call start_area first.'); }
   topOk(top) { if (!Number.isInteger(top) || top < 2 || top > 10) fail(`Ground top row ${top} is out of range (2-10).`, 'Row 9 is the usual floor.'); }
   ground(len, top) {
@@ -159,7 +162,7 @@ const C = {
     b.ensureOpen(); b.ensureStarted();
     if (!b.last) fail('No ground at the cursor to put a checkpoint on.', 'Call checkpoint right after a ground-type component (ground, stairs, enemy_gauntlet, spike_hop, coyote_challenge).');
     const back = a.back == null ? 1 : a.back, col = b.x - 1 - back;
-    if (col < b.last.from) fail(`back=${back} is outside the last ground piece (${b.last.to - b.last.from} wide).`, 'Use a smaller back.');
+    if (col < b.last.from) fail(`back=${back} is outside the last ground piece (${b.last.to - b.last.from} wide).`, `Use back between 0 and ${Math.max(0, b.x - 1 - b.last.from)}.`);
     b.spec.checkpoints.push({ col, row: b.last.top - 1 });
     return { added: `checkpoint at col ${col}` };
   },
@@ -287,7 +290,7 @@ class Session {
       const r = this._run(name, args);
       return Object.assign({ ok: true }, r);
     } catch (e) {
-      if (e instanceof ToolError) return { ok: false, error: e.message, hint: e.hint };
+      if (e instanceof ToolError) return { ok: false, error: e.message, hint: e.finished ? finishedHint(name) : e.hint };
       return { ok: false, error: 'Internal error: ' + e.message };
     }
   }

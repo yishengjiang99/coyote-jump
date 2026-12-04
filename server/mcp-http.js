@@ -7,7 +7,7 @@ const { StreamableHTTPServerTransport } = require('@modelcontextprotocol/sdk/ser
 const { isInitializeRequest, ListToolsRequestSchema, CallToolRequestSchema } = require('@modelcontextprotocol/sdk/types.js');
 const { Session, TOOL_DEFS } = require('../src/levelgen.js');
 require('../src/edit.js');
-const { cleanPrompt, cleanAuthor, publicView, listView } = require('./store.js');
+const { cleanPrompt, cleanAuthor, publicView, listView, ID_RE } = require('./store.js');
 
 const KEEP_TOKEN = 'Keep edit_token secret and pass it to update_level whenever you want to publish a new version of this same id. The play_url always serves the latest version. If you lose the token, call fork_level to make a new editable copy.';
 
@@ -78,7 +78,7 @@ function textResult(obj, isError) {
 function createMcpServer(session, deps) {
   const server = new Server(
     { name: 'coyote-jump', version: '1.0.0' },
-    { capabilities: { tools: {} }, instructions: 'Build or iteratively edit Coyote Jump levels. New level: component tools, validate_level, save_level — keep edit_token. Later (even in a new session): open_level(id), describe_level, insert_component / replace_component / remove_component / move_enemy / set_meta, then update_level(id, edit_token). The play_url always serves the latest version. Browse with list_levels and remix with fork_level if you do not have the token. This server does not generate levels with Grok. Sessions are stateful.' }
+    { capabilities: { tools: {} } }
   );
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: mcpTools() }));
   server.setRequestHandler(CallToolRequestSchema, async (req) => {
@@ -153,6 +153,7 @@ function dispatch(name, args, session, deps) {
     return Object.assign({ play_url: publicBase.replace(/\/$/, '') + '/?l=' + r.id }, r);
   }
   if (name === 'get_level' && args && args.id) {
+    if (!ID_RE.test(String(args.id))) return { ok: false, code: 'bad_id', error: `"${String(args.id).slice(0, 40)}" is not a level id (ids are 8 lowercase letters or digits).`, hint: 'Omit id to get the level in this session. Ids come from save_level, fork_level or list_levels.' };
     const rec = store.get(String(args.id), args.version);
     if (!rec) return { ok: false, code: 'not_found', error: 'That level link was not found. It may have been typed incorrectly.' };
     if (!rec.historical) {

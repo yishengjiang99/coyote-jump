@@ -412,7 +412,7 @@ function createServer(cfg, hooks) {
   return srv;
 }
 
-module.exports = { createServer, config, generate, Limits, cleanPrompt, AGENT_TOOLS };
+module.exports = { createServer, config, generate, Limits, cleanPrompt, AGENT_TOOLS, systemPrompt };
 
 if (require.main === module) {
   const cfg = config(process.env);

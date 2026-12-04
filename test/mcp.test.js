@@ -131,3 +131,16 @@ test('two MCP sessions: save in A, open/edit/update in B, latest and versions', 
     t.close();
   }
 });
+
+test('get_level with a name instead of an id says to omit id', async () => {
+  const t = await boot();
+  const { client } = await connect(t.base);
+  try {
+    const r = await tool(client, 'get_level', { id: 'night_bats' });
+    assert.strictEqual(r.json.code, 'bad_id');
+    assert.match(r.json.hint, /Omit id/);
+  } finally {
+    try { await client.close(); } catch (e) { /* ignore */ }
+    t.close();
+  }
+});

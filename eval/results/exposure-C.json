@@ -1,0 +1,1153 @@
+{
+  "hash": "4a4e5b07dd6e2f3d",
+  "bytes": 11739,
+  "system": "You work on levels for Coyote Jump, a 2D pixel platformer, using only the provided tools. Complete the request with tool calls. When finished, reply with one short sentence.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "new_level",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "theme": {
+              "type": "string",
+              "enum": [
+                "meadow",
+                "sky",
+                "hollow",
+                "canyon"
+              ]
+            },
+            "palette": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "base": {
+                  "type": "string",
+                  "enum": [
+                    "meadow",
+                    "sky",
+                    "hollow",
+                    "canyon"
+                  ]
+                },
+                "sky": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                },
+                "sun": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "far": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "mid": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "grass": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "grassHi": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "dirt": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "dirtDk": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "stone": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "clouds": {
+                  "type": "boolean"
+                },
+                "stars": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "start_area",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "length": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 30
+            },
+            "top": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 10
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "ground",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "length": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "top": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 10
+            },
+            "coins": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12
+            }
+          },
+          "required": [
+            "length"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "gap",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "next_top": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 10
+            },
+            "coins": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "width"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stairs",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "steps": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "up",
+                "down"
+              ]
+            },
+            "step_height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            "step_width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "coins": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "floating_platforms",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 5
+            },
+            "gap": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            "row_delta": {
+              "type": "integer",
+              "minimum": -2,
+              "maximum": 2
+            },
+            "base_row": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "next_top": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 10
+            },
+            "coins": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "enemy_gauntlet",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "length": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 40
+            },
+            "kinds": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 6,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "walker",
+                  "hopper",
+                  "bat"
+                ]
+              }
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "coins": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12
+            }
+          },
+          "required": [
+            "kinds"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "coyote_challenge",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "gap_width": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 5
+            },
+            "runway": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 12
+            },
+            "landing": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 12
+            },
+            "rise": {
+              "type": "integer",
+              "minimum": -2,
+              "maximum": 3
+            },
+            "checkpoint": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "spike_hop",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "length": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 24
+            },
+            "spike_width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "checkpoint",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "back": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "coin_trail",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 12
+            },
+            "shape": {
+              "type": "string",
+              "enum": [
+                "line",
+                "arc"
+              ]
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "end_area",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "length": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 20
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "add_segment",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "ground",
+                "block",
+                "platform",
+                "spikes"
+              ]
+            },
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 399
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 400
+            },
+            "top": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            "bottom": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            "row": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            }
+          },
+          "required": [
+            "type",
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "add_enemy",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "walker",
+                "hopper",
+                "bat"
+              ]
+            },
+            "col": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 399
+            },
+            "row": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            "range": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 120
+            },
+            "amp": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 40
+            }
+          },
+          "required": [
+            "kind",
+            "col",
+            "row"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "add_coins",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "coin",
+                "line",
+                "arc"
+              ]
+            },
+            "col": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 399
+            },
+            "row": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "dx": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 399
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 399
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "type",
+            "row"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "set_cursor",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "col": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 399
+            },
+            "top": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 10
+            }
+          },
+          "required": [
+            "col"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "set_theme",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "theme": {
+              "type": "string",
+              "enum": [
+                "meadow",
+                "sky",
+                "hollow",
+                "canyon"
+              ]
+            },
+            "palette": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "base": {
+                  "type": "string",
+                  "enum": [
+                    "meadow",
+                    "sky",
+                    "hollow",
+                    "canyon"
+                  ]
+                },
+                "sky": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                },
+                "sun": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "far": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "mid": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "grass": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "grassHi": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "dirt": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "dirtDk": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "stone": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "clouds": {
+                  "type": "boolean"
+                },
+                "stars": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "required": [
+            "theme"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "undo",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_level",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "validate_level",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "type": "object"
+            },
+            "check_beatable": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "play_url",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "base_url": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "set_meta",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "theme": {
+              "type": "string",
+              "enum": [
+                "meadow",
+                "sky",
+                "hollow",
+                "canyon"
+              ]
+            },
+            "palette": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "base": {
+                  "type": "string",
+                  "enum": [
+                    "meadow",
+                    "sky",
+                    "hollow",
+                    "canyon"
+                  ]
+                },
+                "sky": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                },
+                "sun": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "far": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "mid": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "grass": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "grassHi": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "dirt": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "dirtDk": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "stone": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "clouds": {
+                  "type": "boolean"
+                },
+                "stars": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "move_enemy",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99
+            },
+            "col": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 399
+            },
+            "row": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            }
+          },
+          "required": [
+            "index",
+            "col"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "remove_enemy",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99
+            }
+          },
+          "required": [
+            "index"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "save_level",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "prompt": {
+              "type": "string"
+            },
+            "author_label": {
+              "type": "string"
+            },
+            "level": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "share_level",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "prompt": {
+              "type": "string"
+            },
+            "author_label": {
+              "type": "string"
+            },
+            "level": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "list_levels",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "sort": {
+              "type": "string",
+              "enum": [
+                "new",
+                "popular"
+              ]
+            },
+            "cursor": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "browse_levels",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "sort": {
+              "type": "string",
+              "enum": [
+                "new",
+                "popular"
+              ]
+            },
+            "cursor": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "fork_level",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "author_label": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "open_level",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "describe_level",
+        "parameters": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "insert_component",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "at": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "type": {
+              "type": "string"
+            },
+            "params": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "replace_component",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "type": {
+              "type": "string"
+            },
+            "params": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "index"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "remove_component",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "index"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "update_level",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "edit_token": {
+              "type": "string"
+            },
+            "prompt": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "edit_token"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "list_versions",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "docs": []
+}

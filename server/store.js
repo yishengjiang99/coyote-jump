@@ -220,7 +220,8 @@ class LevelStore {
     if (isBlocked(spec.name, prompt, author)) return blockedError();
     const rep = Validate.validateLevel(spec, { beatable: meta.beatable !== false });
     if (!rep.ok) {
-      return { ok: false, code: 'invalid_level', error: 'This level did not pass validation, so it was not saved.', errors: rep.errors, warnings: rep.warnings };
+      const first = rep.errors[0] ? ': ' + rep.errors[0].message : '.';
+      return { ok: false, code: 'invalid_level', error: 'This level did not pass validation, so it was not saved' + first, hint: 'Fix every entry in errors (validate_level shows them), then try again.', errors: rep.errors, warnings: rep.warnings };
     }
     return { ok: true, spec, prompt, author, difficulty, summary: Minimap.summarize(spec) };
   }

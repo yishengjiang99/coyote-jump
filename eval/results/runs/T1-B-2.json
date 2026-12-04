@@ -1,0 +1,445 @@
+{
+  "cond": "B",
+  "task": "T1",
+  "rep": "2",
+  "model": "grok-4.20-0309-non-reasoning",
+  "turns": 14,
+  "usage": {
+    "prompt": 168034,
+    "completion": 409
+  },
+  "error": null,
+  "final": "Saved night bats level.",
+  "opened": [],
+  "toolCalls": [
+    {
+      "turn": 0,
+      "name": "new_level",
+      "args": {
+        "name": "Night Bats",
+        "theme": "hollow"
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "start_area",
+      "args": {
+        "length": 8,
+        "top": 9
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "ground",
+      "args": {
+        "length": 5,
+        "top": 9
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "coyote_challenge",
+      "args": {
+        "gap_width": 5,
+        "runway": 5,
+        "landing": 6,
+        "rise": 0,
+        "checkpoint": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "ground",
+      "args": {
+        "length": 8,
+        "top": 9
+      },
+      "ok": true
+    },
+    {
+      "turn": 1,
+      "name": "checkpoint",
+      "args": {},
+      "ok": true
+    },
+    {
+      "turn": 2,
+      "name": "enemy_gauntlet",
+      "args": {
+        "kinds": [
+          "bat"
+        ],
+        "count": 3,
+        "coins": 0
+      },
+      "ok": true
+    },
+    {
+      "turn": 2,
+      "name": "ground",
+      "args": {
+        "length": 10,
+        "top": 9
+      },
+      "ok": true
+    },
+    {
+      "turn": 2,
+      "name": "coyote_challenge",
+      "args": {
+        "gap_width": 5,
+        "runway": 6,
+        "landing": 6,
+        "rise": 0,
+        "checkpoint": true
+      },
+      "ok": true
+    },
+    {
+      "turn": 2,
+      "name": "ground",
+      "args": {
+        "length": 8,
+        "top": 9
+      },
+      "ok": true
+    },
+    {
+      "turn": 3,
+      "name": "add_enemy",
+      "args": {
+        "kind": "bat",
+        "col": 100,
+        "row": 4
+      },
+      "ok": true
+    },
+    {
+      "turn": 3,
+      "name": "add_enemy",
+      "args": {
+        "kind": "bat",
+        "col": 110,
+        "row": 3
+      },
+      "ok": true
+    },
+    {
+      "turn": 3,
+      "name": "add_enemy",
+      "args": {
+        "kind": "bat",
+        "col": 120,
+        "row": 5
+      },
+      "ok": true
+    },
+    {
+      "turn": 3,
+      "name": "coin_trail",
+      "args": {
+        "count": 8,
+        "shape": "arc",
+        "height": 3
+      },
+      "ok": true
+    },
+    {
+      "turn": 3,
+      "name": "end_area",
+      "args": {
+        "length": 10
+      },
+      "ok": true
+    },
+    {
+      "turn": 4,
+      "name": "validate_level",
+      "args": {},
+      "ok": true
+    },
+    {
+      "turn": 5,
+      "name": "set_cursor",
+      "args": {
+        "col": 86
+      },
+      "ok": false,
+      "error": "The level is already finished (end_area was called)."
+    },
+    {
+      "turn": 5,
+      "name": "ground",
+      "args": {
+        "length": 20,
+        "top": 9
+      },
+      "ok": false,
+      "error": "The level is already finished (end_area was called)."
+    },
+    {
+      "turn": 5,
+      "name": "coin_trail",
+      "args": {
+        "count": 8,
+        "shape": "arc",
+        "height": 3
+      },
+      "ok": false,
+      "error": "The level is already finished (end_area was called)."
+    },
+    {
+      "turn": 5,
+      "name": "end_area",
+      "args": {
+        "length": 10
+      },
+      "ok": false,
+      "error": "The level is already finished (end_area was called)."
+    },
+    {
+      "turn": 6,
+      "name": "undo",
+      "args": {},
+      "ok": true
+    },
+    {
+      "turn": 7,
+      "name": "remove_enemy",
+      "args": {
+        "index": 3
+      },
+      "ok": true
+    },
+    {
+      "turn": 7,
+      "name": "remove_enemy",
+      "args": {
+        "index": 4
+      },
+      "ok": true
+    },
+    {
+      "turn": 7,
+      "name": "remove_enemy",
+      "args": {
+        "index": 5
+      },
+      "ok": false,
+      "error": "No enemy at that index."
+    },
+    {
+      "turn": 8,
+      "name": "describe_level",
+      "args": {},
+      "ok": true
+    },
+    {
+      "turn": 9,
+      "name": "remove_enemy",
+      "args": {
+        "index": 3
+      },
+      "ok": true
+    },
+    {
+      "turn": 10,
+      "name": "remove_component",
+      "args": {
+        "index": 9
+      },
+      "ok": false,
+      "error": "Remove failed: replay failed: No enemy at that index."
+    },
+    {
+      "turn": 10,
+      "name": "remove_component",
+      "args": {
+        "index": 10
+      },
+      "ok": false,
+      "error": "Remove failed: replay failed: No enemy at that index."
+    },
+    {
+      "turn": 10,
+      "name": "remove_component",
+      "args": {
+        "index": 11
+      },
+      "ok": false,
+      "error": "Remove failed: replay failed: No enemy at that index."
+    },
+    {
+      "turn": 11,
+      "name": "end_area",
+      "args": {
+        "length": 10
+      },
+      "ok": true
+    },
+    {
+      "turn": 12,
+      "name": "validate_level",
+      "args": {},
+      "ok": true
+    },
+    {
+      "turn": 13,
+      "name": "save_level",
+      "args": {
+        "prompt": "night bats"
+      },
+      "ok": true
+    }
+  ],
+  "artifact": {
+    "level": {
+      "version": 1,
+      "name": "Night Bats",
+      "width": 96,
+      "theme": "hollow",
+      "spawn": {
+        "col": 2,
+        "row": 8
+      },
+      "segments": [
+        {
+          "type": "ground",
+          "from": 0,
+          "to": 8,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 8,
+          "to": 13,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 13,
+          "to": 18,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 23,
+          "to": 29,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 29,
+          "to": 37,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 37,
+          "to": 51,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 51,
+          "to": 61,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 61,
+          "to": 67,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 72,
+          "to": 78,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 78,
+          "to": 86,
+          "top": 9
+        },
+        {
+          "type": "ground",
+          "from": 86,
+          "to": 96,
+          "top": 9
+        }
+      ],
+      "coins": [
+        {
+          "type": "arc",
+          "from": 18,
+          "to": 22,
+          "row": 8,
+          "height": 3
+        },
+        {
+          "type": "arc",
+          "from": 67,
+          "to": 71,
+          "row": 8,
+          "height": 3
+        },
+        {
+          "type": "arc",
+          "from": 78,
+          "to": 85,
+          "row": 8,
+          "height": 3
+        }
+      ],
+      "checkpoints": [
+        {
+          "col": 14,
+          "row": 8
+        },
+        {
+          "col": 35,
+          "row": 8
+        },
+        {
+          "col": 62,
+          "row": 8
+        }
+      ],
+      "goal": {
+        "col": 93,
+        "row": 8
+      },
+      "enemies": [
+        {
+          "kind": "bat",
+          "col": 40,
+          "row": 5,
+          "range": 36,
+          "amp": 10
+        },
+        {
+          "kind": "bat",
+          "col": 44,
+          "row": 5,
+          "range": 36,
+          "amp": 10
+        },
+        {
+          "kind": "bat",
+          "col": 47,
+          "row": 5,
+          "range": 36,
+          "amp": 10
+        }
+      ]
+    },
+    "saved": true,
+    "prompt": "night bats"
+  }
+}
