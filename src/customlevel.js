@@ -57,6 +57,7 @@
     } else { fork.hidden = true; setText(fork, ''); }
     $('btnForkTitle').hidden = isOwner(current.id);
     $('btnShareBar').hidden = !current.id;
+    const ub = $('lvlUpdate'); if (ub) ub.hidden = !isOwner(current.id);
   }
 
   async function copyShare() {
@@ -141,6 +142,21 @@
       return data;
     }
     return null;
+  }
+
+  async function updateSpec(spec, id) {
+    const token = tokens()[id];
+    if (!token) return { ok: false, error: 'No edit token is stored in this browser for that level. Fork it to get your own copy.' };
+    const res = await fetch(API_ROOT + '/levels/' + encodeURIComponent(id), {
+      method: 'PUT', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ edit_token: token, level: spec, prompt: current && current.prompt }),
+    });
+    let data = null; try { data = await res.json(); } catch (e) { /* ignore */ }
+    if (res.ok && data && data.ok) {
+      setCurrent(data, spec);
+      return data;
+    }
+    return data || { ok: false, error: 'Could not update the level.' };
   }
 
   async function generate(ev) {
@@ -283,14 +299,32 @@
   }
 
   $('titleGen').addEventListener('submit', generate);
+  function refreshUpdateBtn() {
+    const b = $('lvlUpdate');
+    if (b) b.hidden = !(current && current.id && isOwner(current.id));
+  }
   $('lvlLoad').addEventListener('click', async () => {
     const text = $('lvlJson').value;
     if (!loadText(text, { autoplay: false })) { open('lvlJson'); return; }
+    refreshUpdateBtn();
     try {
       const spec = LevelURL.decode(text);
+      if (current && current.id && isOwner(current.id)) {
+        setText($('shareMsg'), 'This level is yours. Click “Update shared level” to publish a new version, or the changes stay local.');
+        return;
+      }
       const saved = await saveSpec(spec, {});
-      if (saved) setText($('shareMsg'), 'Saved. Share link: ' + saved.url);
+      if (saved) { setText($('shareMsg'), 'Saved. Share link: ' + (saved.play_url || saved.url)); refreshUpdateBtn(); }
     } catch (e) { /* validation already passed locally; save is best-effort */ }
+  });
+  $('lvlUpdate').addEventListener('click', async () => {
+    if (!(current && current.id && isOwner(current.id))) return;
+    try {
+      const spec = LevelURL.decode($('lvlJson').value);
+      const rec = await updateSpec(spec, current.id);
+      if (rec && rec.ok) setText($('shareMsg'), 'Published version ' + (rec.version || '') + '. Share link: ' + (rec.play_url || rec.url));
+      else setText($('shareMsg'), (rec && rec.error) || 'Could not update.');
+    } catch (e) { setText($('shareMsg'), e.message || 'Invalid JSON.'); }
   });
   $('btnLoadTitle').addEventListener('click', () => { Sound.init(); show(''); clearActions(); open('lvlJson'); });
   $('btnLevels').addEventListener('click', () => { show(''); clearActions(); open(); });

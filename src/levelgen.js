@@ -261,6 +261,12 @@ const TOOL_DEFS = [
     parameters: obj({ level: { type: 'object', description: 'Optional full level JSON to validate instead of the current one.' }, check_beatable: { type: 'boolean', description: 'Run the traversal search. Default true.' } }) },
   { name: 'play_url', description: 'Validate the current level and return a link that plays it in the browser (?level= base64url).',
     parameters: obj({ base_url: { type: 'string', description: 'Game page URL. Default: the GitHub Pages site.' } }) },
+  { name: 'set_meta', description: 'Change the level name and/or theme of the level in this session.',
+    parameters: obj({ name: { type: 'string', minLength: 1, maxLength: 20, description: 'New level name.' }, theme: THEME_ENUM, palette: PALETTE }) },
+  { name: 'move_enemy', description: 'Move an enemy in the current level by its index (see describe_level).',
+    parameters: obj({ index: int(0, 99, 'Enemy index.'), col: int(0, 399, 'New column.'), row: int(0, 11, 'New row.') }, ['index', 'col']) },
+  { name: 'remove_enemy', description: 'Remove an enemy in the current level by its index (see describe_level).',
+    parameters: obj({ index: int(0, 99, 'Enemy index.') }, ['index']) },
 ];
 
 const MUTATING = new Set(['new_level', ...COMPONENT_NAMES, 'add_segment', 'add_enemy', 'add_coins', 'set_cursor', 'set_theme']);
@@ -317,6 +323,32 @@ class Session {
       if (args.base_url && !/^https?:\/\//.test(args.base_url)) throw new ToolError('base_url must start with http:// or https://');
       return { valid: true, url: LevelURL.url(spec, args.base_url), warnings: rep.warnings };
     }
+    if (name === 'set_meta') {
+      const b = this._builder().clone();
+      if (args.name) {
+        const n = String(args.name).replace(/[^A-Za-z0-9 !?.'-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+        if (!n) throw new ToolError('Name is empty after cleaning.');
+        b.spec.name = n;
+      }
+      if (args.theme || args.palette) b.spec.theme = themeOf(args);
+      this.b = b; this.log.push({ name, arguments: args });
+      return { added: 'Updated name/theme.', state: b.state(), name: b.spec.name, theme: b.spec.theme };
+    }
+    if (name === 'move_enemy') {
+      const b = this._builder().clone();
+      const e = b.spec.enemies[args.index];
+      if (!e) throw new ToolError('No enemy at that index.', 'Call describe_level to see enemy indexes.');
+      e.col = args.col; if (args.row != null) e.row = args.row;
+      this.b = b; this.log.push({ name, arguments: args });
+      return { added: `Moved ${e.kind} to col ${e.col}, row ${e.row}.`, state: b.state() };
+    }
+    if (name === 'remove_enemy') {
+      const b = this._builder().clone();
+      if (!b.spec.enemies[args.index]) throw new ToolError('No enemy at that index.', 'Call describe_level to see enemy indexes.');
+      const e = b.spec.enemies.splice(args.index, 1)[0];
+      this.b = b; this.log.push({ name, arguments: args });
+      return { added: `Removed ${e.kind} (was at col ${e.col}).`, state: b.state() };
+    }
     // building calls: run on a clone, commit on success (a failed call changes nothing)
     const cur = this._builder(), b = cur.clone();
     let r;
@@ -352,4 +384,4 @@ function toolsJson() {
   };
 }
 
-module.exports = { Session, Builder, TOOL_DEFS, COMPONENT_NAMES, toolsJson, GUIDELINES, limits, ToolError };
+module.exports = { Session, Builder, TOOL_DEFS, COMPONENT_NAMES, toolsJson, GUIDELINES, limits, ToolError, C, LOW, themeOf };

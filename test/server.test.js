@@ -206,3 +206,26 @@ test('list pagination cursor returns the next page', async () => {
     assert.ok(p2.items.every((i) => i.id !== p1.items[0].id && i.id !== p1.items[1].id));
   } finally { t.close(); }
 });
+
+test('PUT /api/levels/:id updates with a valid token and lists versions', async () => {
+  const t = await boot(GOOD);
+  const level = JSON.parse(fs.readFileSync(path.join(__dirname, '../examples/sample-level.json'), 'utf8'));
+  try {
+    const saved = await (await fetch(t.base + '/jumper/api/levels', { method: 'POST', headers: { 'content-type': 'application/json', 'x-real-ip': '9.9.9.9' }, body: JSON.stringify({ level, prompt: 'orig' }) })).json();
+    assert.ok(saved.id && saved.edit_token && saved.play_url);
+    const edited = Object.assign({}, level, { name: 'Edited Run' });
+    const denied = await fetch(t.base + '/jumper/api/levels/' + saved.id, { method: 'PUT', headers: { 'content-type': 'application/json', 'x-real-ip': '9.9.9.9' }, body: JSON.stringify({ edit_token: 'nope', level: edited }) });
+    assert.strictEqual(denied.status, 403);
+    const ok = await fetch(t.base + '/jumper/api/levels/' + saved.id, { method: 'PUT', headers: { 'content-type': 'application/json', 'x-real-ip': '9.9.9.9' }, body: JSON.stringify({ edit_token: saved.edit_token, level: edited }) });
+    const uj = await ok.json();
+    assert.strictEqual(ok.status, 200, JSON.stringify(uj));
+    assert.strictEqual(uj.version, 2);
+    assert.strictEqual(uj.level.name, 'Edited Run');
+    const latest = await (await fetch(t.base + '/jumper/api/levels/' + saved.id)).json();
+    assert.strictEqual(latest.level.name, 'Edited Run');
+    const v1 = await (await fetch(t.base + '/jumper/api/levels/' + saved.id + '?version=1')).json();
+    assert.strictEqual(v1.level.name, 'Moonlit Ledges');
+    const vers = await (await fetch(t.base + '/jumper/api/levels/' + saved.id + '/versions')).json();
+    assert.deepStrictEqual(vers.items.map((i) => i.version), [1, 2]);
+  } finally { t.close(); }
+});

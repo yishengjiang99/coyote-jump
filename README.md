@@ -101,11 +101,21 @@ Add a custom connector: Claude → Settings → Connectors → Add custom connec
 - URL: `https://grepawk.com/jumper/mcp`
 - Authentication: none
 
-This is a Streamable HTTP MCP server. Tools cover building a level (the same components as `tools.json`),
-`validate_level`, `save_level` / `share_level` (stores the level and returns the `?l=` play link),
-`get_level`, `list_levels` / `browse_levels`, and `fork_level`. There is no Grok generation over MCP, so calls
-are free (rate-limited to 120 tool calls and 20 saves/forks per IP per hour). Sessions are stateful with a
-30-minute TTL. The local stdio server is unchanged: `node tools/mcp-server.js`.
+This is a Streamable HTTP MCP server. There is no Grok generation over MCP, so calls are free (rate-limited
+to 120 tool calls and 20 saves/forks/updates per IP per hour). Sessions are stateful with a 30-minute TTL.
+The local stdio server is unchanged: `node tools/mcp-server.js`.
+
+Typical multi-turn flow:
+
+1. Build: `new_level` → `start_area` → `ground` / `gap` / … → `end_area` → `validate_level`.
+2. `save_level` `{prompt:"…"}` → `{id, play_url, edit_token}`. **Keep the token.**
+3. Later, even in a new Claude chat: `open_level` `{id}` then `describe_level` (component indexes and x ranges).
+4. Edit: `insert_component` `{at:2, type:"coyote_challenge", params:{gap_width:5}}`, or `replace_component` /
+   `remove_component` / `move_enemy` / `set_meta`. Each call returns the validator result and a short summary.
+5. `update_level` `{id, edit_token}` publishes a new version. The same `play_url` (`?l=<id>`) always serves the
+   latest. `list_versions` `{id}` lists them. A wrong token tells you to `fork_level` instead.
+
+Also: `list_levels` / `browse_levels`, `fork_level` (new id + token), `get_level` `{id, version?}`.
 
 ## Tests
 

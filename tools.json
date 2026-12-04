@@ -852,6 +852,166 @@
           "additionalProperties": false
         }
       }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "set_meta",
+        "description": "Change the level name and/or theme of the level in this session.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20,
+              "description": "New level name."
+            },
+            "theme": {
+              "type": "string",
+              "enum": [
+                "meadow",
+                "sky",
+                "hollow",
+                "canyon"
+              ],
+              "description": "Preset theme: meadow (day), sky (dusk), hollow (night cave), canyon (desert sunset)."
+            },
+            "palette": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "base": {
+                  "type": "string",
+                  "enum": [
+                    "meadow",
+                    "sky",
+                    "hollow",
+                    "canyon"
+                  ]
+                },
+                "sky": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "Hex color like #6ec6f2."
+                  },
+                  "description": "Sky bands, top to bottom."
+                },
+                "sun": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Hex color like #6ec6f2."
+                },
+                "far": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Hex color like #6ec6f2."
+                },
+                "mid": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Hex color like #6ec6f2."
+                },
+                "grass": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Hex color like #6ec6f2."
+                },
+                "grassHi": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Hex color like #6ec6f2."
+                },
+                "dirt": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Hex color like #6ec6f2."
+                },
+                "dirtDk": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Hex color like #6ec6f2."
+                },
+                "stone": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Hex color like #6ec6f2."
+                },
+                "clouds": {
+                  "type": "boolean"
+                },
+                "stars": {
+                  "type": "boolean"
+                }
+              },
+              "description": "Optional palette overrides (hex colors) on top of the preset theme."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "move_enemy",
+        "description": "Move an enemy in the current level by its index (see describe_level).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99,
+              "description": "Enemy index."
+            },
+            "col": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 399,
+              "description": "New column."
+            },
+            "row": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11,
+              "description": "New row."
+            }
+          },
+          "required": [
+            "index",
+            "col"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "remove_enemy",
+        "description": "Remove an enemy in the current level by its index (see describe_level).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99,
+              "description": "Enemy index."
+            }
+          },
+          "required": [
+            "index"
+          ],
+          "additionalProperties": false
+        }
+      }
     }
   ],
   "anthropic": [
@@ -1641,6 +1801,157 @@
           }
         },
         "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_meta",
+      "description": "Change the level name and/or theme of the level in this session.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "New level name."
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "meadow",
+              "sky",
+              "hollow",
+              "canyon"
+            ],
+            "description": "Preset theme: meadow (day), sky (dusk), hollow (night cave), canyon (desert sunset)."
+          },
+          "palette": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base": {
+                "type": "string",
+                "enum": [
+                  "meadow",
+                  "sky",
+                  "hollow",
+                  "canyon"
+                ]
+              },
+              "sky": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Hex color like #6ec6f2."
+                },
+                "description": "Sky bands, top to bottom."
+              },
+              "sun": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Hex color like #6ec6f2."
+              },
+              "far": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Hex color like #6ec6f2."
+              },
+              "mid": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Hex color like #6ec6f2."
+              },
+              "grass": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Hex color like #6ec6f2."
+              },
+              "grassHi": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Hex color like #6ec6f2."
+              },
+              "dirt": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Hex color like #6ec6f2."
+              },
+              "dirtDk": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Hex color like #6ec6f2."
+              },
+              "stone": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Hex color like #6ec6f2."
+              },
+              "clouds": {
+                "type": "boolean"
+              },
+              "stars": {
+                "type": "boolean"
+              }
+            },
+            "description": "Optional palette overrides (hex colors) on top of the preset theme."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "move_enemy",
+      "description": "Move an enemy in the current level by its index (see describe_level).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99,
+            "description": "Enemy index."
+          },
+          "col": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 399,
+            "description": "New column."
+          },
+          "row": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11,
+            "description": "New row."
+          }
+        },
+        "required": [
+          "index",
+          "col"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "remove_enemy",
+      "description": "Remove an enemy in the current level by its index (see describe_level).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99,
+            "description": "Enemy index."
+          }
+        },
+        "required": [
+          "index"
+        ],
         "additionalProperties": false
       }
     }

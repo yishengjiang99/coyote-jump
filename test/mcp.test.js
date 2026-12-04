@@ -84,3 +84,48 @@ test('MCP session is isolated per client', async () => {
     t.close();
   }
 });
+
+test('two MCP sessions: save in A, open/edit/update in B, latest and versions', async () => {
+  const t = await boot();
+  const a = await connect(t.base);
+  const b = await connect(t.base);
+  try {
+    for (const [n, args] of [
+      ['new_level', { name: 'Iter Edit', theme: 'meadow' }],
+      ['start_area', {}],
+      ['ground', { length: 10, coins: 3 }],
+      ['gap', { width: 3 }],
+      ['ground', { length: 8 }],
+      ['end_area', {}],
+      ['validate_level', {}],
+    ]) {
+      const r = await tool(a.client, n, args);
+      assert.ok(r.json && r.json.ok !== false, n + JSON.stringify(r.json));
+    }
+    const saved = await tool(a.client, 'save_level', { prompt: 'iterative design' });
+    assert.ok(saved.json.ok && saved.json.id && saved.json.play_url && saved.json.edit_token, JSON.stringify(saved.json));
+    assert.match(saved.json.message || '', /Keep edit_token/i);
+    const id = saved.json.id, token = saved.json.edit_token, w1 = saved.json.width || saved.json.level.width;
+
+    const opened = await tool(b.client, 'open_level', { id });
+    assert.ok(opened.json.ok && opened.json.summary, JSON.stringify(opened.json));
+    const desc = await tool(b.client, 'describe_level', {});
+    assert.ok(desc.json.components.some((c) => c.type === 'gap'));
+    const ins = await tool(b.client, 'insert_component', { at: 2, type: 'coyote_challenge', params: { gap_width: 5 } });
+    assert.ok(ins.json.ok && ins.json.validation && ins.json.validation.valid, JSON.stringify(ins.json.validation));
+    const upd = await tool(b.client, 'update_level', { id, edit_token: token });
+    assert.ok(upd.json.ok && upd.json.version === 2, JSON.stringify(upd.json));
+    const wrong = await tool(b.client, 'update_level', { id, edit_token: 'wrong' });
+    assert.ok(wrong.json.ok === false && /fork_level/.test(wrong.json.error));
+
+    const latest = await tool(b.client, 'get_level', { id });
+    const v1 = await tool(b.client, 'get_level', { id, version: 1 });
+    assert.ok(latest.json.level.width > v1.json.level.width);
+    const vers = await tool(b.client, 'list_versions', { id });
+    assert.deepStrictEqual(vers.json.items.map((i) => i.version), [1, 2]);
+  } finally {
+    try { await a.client.close(); } catch (e) { /* ignore */ }
+    try { await b.client.close(); } catch (e) { /* ignore */ }
+    t.close();
+  }
+});

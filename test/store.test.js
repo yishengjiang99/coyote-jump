@@ -51,3 +51,24 @@ test('cleanPrompt caps length and strips controls', () => {
   assert.strictEqual(cleanPrompt('a\u0000b\r\nc', 10), 'a b c');
   assert.strictEqual(cleanPrompt('x'.repeat(300), 200).length, 200);
 });
+
+test('update publishes a new version; wrong token is rejected', () => {
+  const { store } = open();
+  try {
+    const { Session } = require('../src/levelgen.js');
+    require('../src/edit.js');
+    const s = new Session();
+    s.call('new_level', { name: 'V1', theme: 'sky' });
+    s.call('start_area', {}); s.call('ground', { length: 10 }); s.call('gap', { width: 3 }); s.call('ground', { length: 8 }); s.call('end_area', {});
+    const r = store.put(s.level(), { prompt: 'first', build_log: s.exportLog() });
+    assert.ok(r.ok && r.token);
+    s.insertComponent(2, 'coyote_challenge', { gap_width: 4 });
+    const u = store.update(r.id, r.token, s.level(), { prompt: 'edited', build_log: s.exportLog() });
+    assert.ok(u.ok && u.version === 2);
+    assert.ok(store.get(r.id).level.width > store.get(r.id, 1).level.width);
+    const bad = store.update(r.id, 'not-the-token', s.level(), {});
+    assert.strictEqual(bad.code, 'unauthorized');
+    assert.match(bad.error, /fork_level/);
+    assert.deepStrictEqual(store.listVersions(r.id).items.map((i) => i.version), [1, 2]);
+  } finally { store.close(); }
+});

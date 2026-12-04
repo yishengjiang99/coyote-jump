@@ -109,6 +109,12 @@ class LevelStore {
     if (dbPath !== ':memory:') fs.mkdirSync(path.dirname(dbPath), { recursive: true });
     this.db = new DatabaseSync(dbPath);
     this.db.exec(SCHEMA);
+    for (const sql of [
+      'ALTER TABLE levels ADD COLUMN build_log TEXT',
+      'ALTER TABLE versions ADD COLUMN build_log TEXT',
+    ]) {
+      try { this.db.exec(sql); } catch (e) { /* already exists */ }
+    }
   }
 
   validId(id) { return typeof id === 'string' && ID_RE.test(id); }
@@ -150,17 +156,36 @@ class LevelStore {
       summary: null,
     };
     if (row.summary) { try { rec.summary = JSON.parse(row.summary); } catch (e) { rec.summary = null; } }
+    if (row.build_log) { try { rec.build_log = JSON.parse(row.build_log); } catch (e) { rec.build_log = null; } }
+    else rec.build_log = null;
     if (withLevel && row.level_json) rec.level = JSON.parse(row.level_json);
     return rec;
   }
 
-  get(id) {
+  get(id, version) {
     if (!this.validId(id)) return null;
     const row = this.db.prepare(`
       SELECT l.*, p.name AS parent_name
       FROM levels l LEFT JOIN levels p ON p.id = l.forked_from
       WHERE l.id = ?`).get(id);
-    return this._toRecord(row, true);
+    const rec = this._toRecord(row, true);
+    if (!rec) return null;
+    if (version == null || version === '' || Number(version) === rec.version) return rec;
+    const v = Number(version);
+    if (!Number.isInteger(v) || v < 1) return null;
+    const ver = this.db.prepare('SELECT version, created, level_json, build_log FROM versions WHERE level_id = ? AND version = ?').get(id, v);
+    if (!ver) return null;
+    rec.version = ver.version;
+    rec.updated = ver.created;
+    rec.level = JSON.parse(ver.level_json);
+    rec.width = rec.level.width | 0;
+    rec.enemies = (rec.level.enemies || []).length;
+    rec.coins = (rec.level.coins || []).length;
+    rec.name = rec.level.name;
+    rec.theme = rec.level.theme && (rec.level.theme.base || rec.level.theme);
+    if (ver.build_log) { try { rec.build_log = JSON.parse(ver.build_log); } catch (e) { rec.build_log = null; } }
+    rec.historical = true;
+    return rec;
   }
 
   // Validate without writing. Returns {ok, spec, prompt, author, difficulty, summary} or {ok:false,...}.
@@ -183,9 +208,6 @@ class LevelStore {
     if (!rep.ok) {
       return { ok: false, code: 'invalid_level', error: 'This level did not pass validation, so it was not saved.', errors: rep.errors, warnings: rep.warnings };
     }
-    if (this._count() >= this.maxRows) {
-      return { ok: false, code: 'full', error: 'The shared-level library is full right now. Please try again later.' };
-    }
     return { ok: true, spec, prompt, author, difficulty, summary: Minimap.summarize(spec) };
   }
 
@@ -194,6 +216,9 @@ class LevelStore {
     meta = meta || {};
     const ev = meta._evaluated && meta._evaluated.ok ? meta._evaluated : this.evaluate(level, meta);
     if (!ev.ok) return ev;
+    if (this._count() >= this.maxRows) {
+      return { ok: false, code: 'full', error: 'The shared-level library is full right now. Please try again later.' };
+    }
     const { spec, prompt, author, difficulty, summary } = ev;
     const id = this._allocId();
     const now = new Date().toISOString();
@@ -209,8 +234,10 @@ class LevelStore {
         spec.width | 0, (spec.enemies || []).length, (spec.coins || []).length, (spec.checkpoints || []).length,
         themeOf(spec), JSON.stringify(summary), JSON.stringify(spec)
       );
-      this.db.prepare('INSERT INTO versions (level_id, version, created, level_json) VALUES (?,?,?,?)')
-        .run(id, 1, now, JSON.stringify(spec));
+      const logJson = meta.build_log ? JSON.stringify(meta.build_log) : null;
+      this.db.prepare('INSERT INTO versions (level_id, version, created, level_json, build_log) VALUES (?,?,?,?,?)')
+        .run(id, 1, now, JSON.stringify(spec), logJson);
+      this.db.prepare('UPDATE levels SET build_log = ? WHERE id = ?').run(logJson, id);
       this.db.prepare('INSERT INTO edit_tokens (level_id, token_hash, created) VALUES (?,?,?)')
         .run(id, hashToken(token), now);
       this.db.exec('COMMIT');
@@ -230,7 +257,60 @@ class LevelStore {
       difficulty: src.difficulty,
       author_label: meta && meta.author_label,
       forked_from: src.id,
+      build_log: src.build_log,
     });
+  }
+
+
+  // Publish a new version of an existing id. Token must match. Does not rotate the token.
+  update(id, token, level, meta) {
+    meta = meta || {};
+    if (!this.validId(id)) return { ok: false, code: 'not_found', error: 'That level was not found.' };
+    const rec = this.get(id);
+    if (!rec) return { ok: false, code: 'not_found', error: 'That level was not found.' };
+    if (!this.checkToken(id, token)) {
+      return { ok: false, code: 'unauthorized', error: 'That edit token does not match this level. If you do not have the token, call fork_level to make your own editable copy, then update that.' };
+    }
+    const ev = meta._evaluated && meta._evaluated.ok ? meta._evaluated : this.evaluate(level, meta);
+    if (!ev.ok) return ev;
+    const { spec, prompt, author, difficulty, summary } = ev;
+    const now = new Date().toISOString();
+    const next = rec.version + 1;
+    const logJson = meta.build_log ? JSON.stringify(meta.build_log) : null;
+    this.db.exec('BEGIN');
+    try {
+      this.db.prepare(`
+        UPDATE levels SET name=?, prompt=?, author_label=?, difficulty=?, updated=?, version=?,
+          width=?, enemies=?, coins=?, checkpoints=?, theme=?, summary=?, level_json=?, build_log=?
+        WHERE id=?`).run(
+        spec.name, prompt !== '' ? prompt : rec.prompt, author !== '' ? author : rec.author_label,
+        difficulty !== '' ? difficulty : rec.difficulty, now, next,
+        spec.width | 0, (spec.enemies || []).length, (spec.coins || []).length, (spec.checkpoints || []).length,
+        themeOf(spec), JSON.stringify(summary), JSON.stringify(spec), logJson, id
+      );
+      this.db.prepare('INSERT INTO versions (level_id, version, created, level_json, build_log) VALUES (?,?,?,?,?)')
+        .run(id, next, now, JSON.stringify(spec), logJson);
+      this.db.exec('COMMIT');
+    } catch (e) {
+      try { this.db.exec('ROLLBACK'); } catch (e2) { /* ignore */ }
+      return { ok: false, code: 'internal', error: 'Could not update the level.' };
+    }
+    return { ok: true, id, version: next, record: this.get(id) };
+  }
+
+  listVersions(id) {
+    if (!this.validId(id)) return { ok: false, code: 'not_found', error: 'That level was not found.' };
+    if (!this.get(id)) return { ok: false, code: 'not_found', error: 'That level was not found.' };
+    const rows = this.db.prepare('SELECT version, created, level_json FROM versions WHERE level_id = ? ORDER BY version ASC').all(id);
+    const items = rows.map((row) => {
+      let width = 0, enemies = 0, coins = 0, name = '';
+      try {
+        const lv = JSON.parse(row.level_json);
+        width = lv.width | 0; enemies = (lv.enemies || []).length; coins = (lv.coins || []).length; name = lv.name || '';
+      } catch (e) { /* ignore */ }
+      return { version: row.version, created: row.created, name, width, enemies, coins };
+    });
+    return { ok: true, id, items };
   }
 
   list(opts) {
@@ -413,6 +493,8 @@ function publicView(rec, publicBase, extra) {
     coins: rec.coins,
     summary: rec.summary,
     url: `${base}/?l=${rec.id}`,
+    play_url: `${base}/?l=${rec.id}`,
+    version: rec.version,
   };
   if (rec.level) out.level = rec.level;
   if (typeof rec.prompt_snippet === 'string') out.prompt_snippet = rec.prompt_snippet;

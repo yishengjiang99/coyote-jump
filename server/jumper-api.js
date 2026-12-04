@@ -4,6 +4,7 @@
    The API key comes only from the environment (XAI_API_TOKEN) and is never logged or returned. */
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { Session, TOOL_DEFS, GUIDELINES } = require('../src/levelgen.js');
+require('../src/edit.js');
 const Validate = require('../src/validate.js');
 const { LevelStore, cleanPrompt, cleanAuthor, publicView, listView, ID_RE } = require('./store.js');
 const { createMcpHandler } = require('./mcp-http.js');
@@ -173,7 +174,7 @@ async function generate(cfg, brief, hooks) {
     const level = session.level();
     if (level) {
       const rep = Validate.validateLevel(level);
-      if (rep.ok) return { ok: true, level, warnings: rep.warnings, stats: rep.stats, turns: turn, toolCalls, tokens, ms: Date.now() - started };
+      if (rep.ok) return { ok: true, level, log: session.log, warnings: rep.warnings, stats: rep.stats, turns: turn, toolCalls, tokens, ms: Date.now() - started };
       lastErrors = rep.errors;
       if (!(msg.tool_calls && msg.tool_calls.length)) messages.push({ role: 'user', content: 'The validator says the level is not valid: ' + Validate.format(rep) + '\nFix it with the tools (undo and rebuild the problem part) and call validate_level.' });
     } else if (!(msg.tool_calls && msg.tool_calls.length)) {
@@ -258,14 +259,45 @@ function createServer(cfg, hooks) {
         return send(200, { ok: true, sort: r.sort, items: r.items.map((it) => listView(it, cfg.publicBase)), next_cursor: r.next_cursor });
       }
 
+      const versM = url.match(/^\/api\/levels\/([a-z0-9]+)\/versions$/);
+      if (req.method === 'GET' && versM) {
+        const r = store.listVersions(versM[1]);
+        if (!r.ok) return send(404, r);
+        return send(200, Object.assign({ play_url: cfg.publicBase + '/?l=' + r.id }, r));
+      }
+
       const getOne = url.match(/^\/api\/levels\/([a-z0-9]+)$/);
       if (req.method === 'GET' && getOne) {
         if (!ID_RE.test(getOne[1])) return send(404, { ok: false, code: 'not_found', error: 'That level link was not found. It may have expired or been typed incorrectly. The built-in levels are still available.' });
-        const rec = store.get(getOne[1]);
+        const rec = store.get(getOne[1], qs.get('version'));
         if (!rec) return send(404, { ok: false, code: 'not_found', error: 'That level link was not found. It may have expired or been typed incorrectly. The built-in levels are still available.' });
-        const play = store.touchPlay(rec.id, limits.hash(ip));
-        rec.plays = play.plays;
+        if (!rec.historical) {
+          const play = store.touchPlay(rec.id, limits.hash(ip));
+          rec.plays = play.plays;
+        }
         return send(200, publicView(rec, cfg.publicBase));
+      }
+
+      if (req.method === 'PUT' && getOne) {
+        if (!ID_RE.test(getOne[1])) return send(404, { ok: false, code: 'not_found', error: 'That level was not found.' });
+        let body;
+        try { body = await readBody(req, cfg.maxLevelBytes + 4096); }
+        catch (e) {
+          if (e.code === 'too_large') return send(413, { ok: false, code: 'too_large', error: 'Request too large.' });
+          return send(400, { ok: false, code: 'bad_request', error: 'Send JSON like {"edit_token":"...","level":{...}}.' });
+        }
+        if (typeof body !== 'object' || body === null || Array.isArray(body)) return send(400, { ok: false, code: 'bad_request', error: 'Body must be a JSON object.' });
+        const token = body.edit_token || body.token;
+        if (!token) return send(400, { ok: false, code: 'bad_request', error: 'Send the edit_token for this level (the one stored when it was created).' });
+        const meta = { prompt: body.prompt, difficulty: body.difficulty, author_label: body.author_label, build_log: body.build_log };
+        const ev = store.evaluate(body.level || body, meta);
+        if (!ev.ok) return send(ev.code === 'too_large' ? 413 : 400, ev);
+        const denied = limits.takeSave(ip);
+        if (denied) return send(429, Object.assign({ ok: false }, denied), { 'retry-after': String(denied.retry_after_s) });
+        const r = store.update(getOne[1], token, body.level || body, Object.assign(meta, { _evaluated: ev }));
+        if (!r.ok) return send(r.code === 'unauthorized' ? 403 : r.code === 'not_found' ? 404 : 400, r);
+        log('level updated', r.id, 'v' + r.version);
+        return send(200, publicView(r.record, cfg.publicBase, { version: r.version }));
       }
 
       if (req.method === 'POST' && url === '/api/levels') {
@@ -333,13 +365,15 @@ function createServer(cfg, hooks) {
           const remaining = limits.remaining(ip);
           if (r.ok) {
             let saved = null;
-            try { saved = store.put(r.level, { prompt: brief.prompt, difficulty: brief.difficulty || 'normal' }); } catch (e) { /* still return the level */ }
+            try { saved = store.put(r.level, { prompt: brief.prompt, difficulty: brief.difficulty || 'normal', build_log: r.log }); } catch (e) { /* still return the level */ }
             const extra = { warnings: r.warnings, stats: r.stats, model: cfg.model, turns: r.turns, tool_calls: r.toolCalls, remaining };
             if (saved && saved.ok) {
               extra.id = saved.id;
               extra.url = `${cfg.publicBase}/?l=${saved.id}`;
+              extra.play_url = extra.url;
               extra.edit_token = saved.token;
               extra.prompt = brief.prompt;
+              extra.version = 1;
             }
             return send(200, Object.assign({ ok: true, level: r.level }, extra));
           }
