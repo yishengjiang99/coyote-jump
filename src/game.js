@@ -393,10 +393,8 @@
     if (m === 'title') {
       ctx.fillStyle = 'rgba(10,8,24,0.28)'; ctx.fillRect(0, 0, VW, VH);
       const bob = Math.round(Math.sin(G.t * 3) * 2);
-      textC(ctx, 'COYOTE', VW / 2, 14 + bob, '#ffd23a', 5, '#7a3a10');
-      textC(ctx, 'JUMP', VW / 2, 40 + bob, '#ffffff', 5, '#7a3a10');
-      ctx.save(); ctx.translate(254, 46 + bob); ctx.scale(2.2, 2.2); ctx.drawImage(Gfx.sprites.coyote.l.idle[0], -8, -16); ctx.restore();
-      textC(ctx, G.src.custom ? (G.src.name || 'CUSTOM LEVEL') : 'A PLATFORMER THAT FORGIVES LATE JUMPS', VW / 2, 56, G.src.custom ? '#4ade80' : '#ffe9c0', 1, '#000');
+      textC(ctx, 'COYOTE  JUMP', VW / 2, 16 + bob, '#ffd23a', 4, '#7a3a10');
+      ctx.save(); ctx.translate(292, 28 + bob); ctx.scale(2, 2); ctx.drawImage(Gfx.sprites.coyote.l.idle[0], -8, -16); ctx.restore();
       return;
     }
     drawHUD();
