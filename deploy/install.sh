@@ -69,7 +69,10 @@ if ! nginx -t 2>/dev/null; then
   exit 1
 fi
 systemctl reload nginx
-sleep 1
-curl -fsS http://127.0.0.1:8793/jumper/api/health
-echo
+ok=0
+for i in 1 2 3 4 5 6 8 10; do
+  if curl -fsS http://127.0.0.1:8793/jumper/api/health; then echo; ok=1; break; fi
+  sleep 1
+done
+[ "$ok" = 1 ] || { echo "health check failed"; exit 1; }
 echo "installed: https://grepawk.com/jumper/"
